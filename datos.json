@@ -1,0 +1,237 @@
+{
+  "updatedAt": "2026-11-28T12:37:20.320356+00:00",
+  "events": [
+    {
+      "id": "f1_22",
+      "category": "F1",
+      "title": "Qatar Grand Prix",
+      "circuit": "Lusail International Circuit",
+      "sessions": [
+        {
+          "id": "f1_22_FirstPractice",
+          "name": "Libres 1",
+          "startUtc": "2026-11-27T13:30:00Z"
+        },
+        {
+          "id": "f1_22_SecondPractice",
+          "name": "Libres 2",
+          "startUtc": "2026-11-27T17:00:00Z"
+        },
+        {
+          "id": "f1_22_ThirdPractice",
+          "name": "Libres 3",
+          "startUtc": "2026-11-28T14:30:00Z"
+        },
+        {
+          "id": "f1_22_Qualifying",
+          "name": "Clasificación",
+          "startUtc": "2026-11-28T18:00:00Z"
+        },
+        {
+          "id": "f1_22_race",
+          "name": "Carrera",
+          "startUtc": "2026-11-29T16:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "f1_23",
+      "category": "F1",
+      "title": "Abu Dhabi Grand Prix",
+      "circuit": "Yas Marina Circuit",
+      "sessions": [
+        {
+          "id": "f1_23_FirstPractice",
+          "name": "Libres 1",
+          "startUtc": "2026-12-04T09:30:00Z"
+        },
+        {
+          "id": "f1_23_SecondPractice",
+          "name": "Libres 2",
+          "startUtc": "2026-12-04T13:00:00Z"
+        },
+        {
+          "id": "f1_23_ThirdPractice",
+          "name": "Libres 3",
+          "startUtc": "2026-12-05T10:30:00Z"
+        },
+        {
+          "id": "f1_23_Qualifying",
+          "name": "Clasificación",
+          "startUtc": "2026-12-05T14:00:00Z"
+        },
+        {
+          "id": "f1_23_race",
+          "name": "Carrera",
+          "startUtc": "2026-12-06T13:00:00Z"
+        }
+      ]
+    }
+  ],
+  "standings": {
+    "F1": [
+      {
+        "position": 1,
+        "driver": "Andrea Kimi Antonelli",
+        "team": "Mercedes",
+        "points": 402.0
+      },
+      {
+        "position": 2,
+        "driver": "Max Verstappen",
+        "team": "Red Bull",
+        "points": 304.0
+      },
+      {
+        "position": 3,
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari",
+        "points": 267.0
+      },
+      {
+        "position": 4,
+        "driver": "George Russell",
+        "team": "Mercedes",
+        "points": 264.0
+      },
+      {
+        "position": 5,
+        "driver": "Lando Norris",
+        "team": "McLaren",
+        "points": 264.0
+      },
+      {
+        "position": 6,
+        "driver": "Charles Leclerc",
+        "team": "Ferrari",
+        "points": 250.0
+      },
+      {
+        "position": 7,
+        "driver": "Oscar Piastri",
+        "team": "McLaren",
+        "points": 167.0
+      },
+      {
+        "position": 8,
+        "driver": "Isack Hadjar",
+        "team": "Red Bull",
+        "points": 122.0
+      },
+      {
+        "position": 9,
+        "driver": "Liam Lawson",
+        "team": "RB F1 Team",
+        "points": 89.0
+      },
+      {
+        "position": 10,
+        "driver": "Pierre Gasly",
+        "team": "Alpine F1 Team",
+        "points": 52.0
+      },
+      {
+        "position": 11,
+        "driver": "Arvid Lindblad",
+        "team": "RB F1 Team",
+        "points": 38.0
+      },
+      {
+        "position": 12,
+        "driver": "Franco Colapinto",
+        "team": "Alpine F1 Team",
+        "points": 35.0
+      },
+      {
+        "position": 13,
+        "driver": "Oliver Bearman",
+        "team": "Haas F1 Team",
+        "points": 23.0
+      },
+      {
+        "position": 14,
+        "driver": "Gabriel Bortoleto",
+        "team": "Audi",
+        "points": 14.0
+      },
+      {
+        "position": 15,
+        "driver": "Nico Hülkenberg",
+        "team": "Audi",
+        "points": 14.0
+      },
+      {
+        "position": 16,
+        "driver": "Carlos Sainz",
+        "team": "Williams",
+        "points": 11.0
+      },
+      {
+        "position": 17,
+        "driver": "Esteban Ocon",
+        "team": "Haas F1 Team",
+        "points": 7.0
+      },
+      {
+        "position": 18,
+        "driver": "Fernando Alonso",
+        "team": "Aston Martin",
+        "points": 7.0
+      },
+      {
+        "position": 19,
+        "driver": "Alexander Albon",
+        "team": "Williams",
+        "points": 5.0
+      },
+      {
+        "position": 20,
+        "driver": "Yuki Tsunoda",
+        "team": "RB F1 Team",
+        "points": 1.0
+      },
+      {
+        "position": 21,
+        "driver": "Ryo Hirakawa",
+        "team": "Haas F1 Team",
+        "points": 1.0
+      },
+      {
+        "position": 22,
+        "driver": "Lance Stroll",
+        "team": "Aston Martin",
+        "points": 0.0
+      },
+      {
+        "position": 23,
+        "driver": "Valtteri Bottas",
+        "team": "Cadillac F1 Team",
+        "points": 0.0
+      },
+      {
+        "position": 24,
+        "driver": "Sergio Pérez",
+        "team": "Cadillac F1 Team",
+        "points": 0.0
+      },
+      {
+        "position": 25,
+        "driver": "Rafael Camara",
+        "team": "Haas F1 Team",
+        "points": 0.0
+      }
+    ],
+    "F2": [],
+    "F3": [],
+    "MotoGP": [],
+    "WEC": [],
+    "IndyCar": [],
+    "Formula E": [],
+    "NASCAR": [],
+    "IMSA": [],
+    "GTWC": [],
+    "GTWCE": [],
+    "ELMS": [],
+    "Supercars": []
+  }
+}

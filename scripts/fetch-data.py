@@ -1,18 +1,34 @@
 import json
 import requests
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+from icalendar import Calendar
+from dateutil import parser
+import re
 
-def fetch_f1_data():
+# Configuración de categorías y fuentes
+SOURCES = {
+    "F1": "https://api.jolpi.ca/ergast/f1/current.json",
+    "F2": "https://api.jolpi.ca/ergast/f2/current.json",
+    "F3": "https://api.jolpi.ca/ergast/f3/current.json",
+    "MotoGP": "https://www.toomuchracing.com/calendar/moto-gp.ics",
+    "WEC": "https://www.toomuchracing.com/calendar/wec.ics",
+    "IndyCar": "https://www.toomuchracing.com/calendar/indycar.ics",
+    "Formula E": "https://www.toomuchracing.com/calendar/formula-e.ics",
+    "NASCAR": "https://www.toomuchracing.com/calendar/nascar.ics",
+    "IMSA": "https://www.toomuchracing.com/calendar/imsa.ics",
+    "GTWC": "https://www.toomuchracing.com/calendar/gtwc.ics",
+    "GTWCE": "https://www.toomuchracing.com/calendar/gtwce.ics",
+    "ELMS": "https://www.toomuchracing.com/calendar/elms.ics",
+    "Supercars": "https://www.toomuchracing.com/calendar/supercars.ics"
+}
+
+def fetch_jolpica_data(category, url):
     events = []
-    standings = []
-    
-    # 1. Calendario actual de F1 (Jolpica API)
     try:
-        res = requests.get("https://api.jolpi.ca/ergast/f1/current.json", timeout=15).json()
+        res = requests.get(url, timeout=15).json()
         races = res["MRData"]["RaceTable"]["Races"]
         for r in races:
             sessions = []
-            # Sesiones habituales si existen en la API
             session_map = [
                 ("FirstPractice", "Libres 1"),
                 ("SecondPractice", "Libres 2"),
@@ -24,26 +40,103 @@ def fetch_f1_data():
             for key, label in session_map:
                 if key in r:
                     dt_str = f"{r[key]['date']}T{r[key]['time']}"
-                    sessions.append({"id": f"f1_{r['round']}_{key}", "name": label, "startUtc": dt_str})
+                    sessions.append({"id": f"{category.lower()}_{r['round']}_{key}", "name": label, "startUtc": dt_str})
             
-            # Carrera principal
             race_dt = f"{r['date']}T{r.get('time', '14:00:00Z')}"
-            sessions.append({"id": f"f1_{r['round']}_race", "name": "Carrera", "startUtc": race_dt})
+            sessions.append({"id": f"{category.lower()}_{r['round']}_race", "name": "Carrera", "startUtc": race_dt})
             
             events.append({
-                "id": f"f1_{r['round']}",
-                "category": "F1",
+                "id": f"{category.lower()}_{r['round']}",
+                "category": category,
                 "title": r["raceName"],
                 "circuit": r["Circuit"]["circuitName"],
-                "sessions": sessions
+                "sessions": sorted(sessions, key=lambda x: x["startUtc"])
             })
     except Exception as e:
-        print("Error descargando calendario F1:", e)
+        print(f"Error en {category} (Jolpica): {e}")
+    return events
 
-    # 2. Clasificación de pilotos F1
+def fetch_ics_data(category, url):
+    events_map = {}
     try:
-        res_st = requests.get("https://api.jolpi.ca/ergast/f1/current/driverStandings.json", timeout=15).json()
-        lists = res_st["MRData"]["StandingsTable"]["StandingsLists"]
+        res = requests.get(url, timeout=15)
+        cal = Calendar.from_ical(res.content)
+        
+        for component in cal.walk():
+            if component.name == "VEVENT":
+                summary = component.get('summary')
+                description = component.get('description', '')
+                location = component.get('location', 'Circuito desconocido')
+                dt_start = component.get('dtstart').dt
+                
+                if not isinstance(dt_start, datetime):
+                    dt_start = datetime.combine(dt_start, datetime.min.time()).replace(tzinfo=timezone.utc)
+                
+                if dt_start.tzinfo is None:
+                    dt_start = dt_start.replace(tzinfo=timezone.utc)
+                
+                # Normalizar a UTC
+                dt_start_utc = dt_start.astimezone(timezone.utc)
+                dt_iso = dt_start_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
+
+                # Agrupar por título (evento principal)
+                # Intentamos extraer el nombre del GP del summary
+                # Muchos ICS de toomuchracing tienen formato: "F1: Spanish Grand Prix - FP1"
+                title = summary
+                session_name = "Evento"
+                
+                if ":" in summary:
+                    parts = summary.split(":", 1)
+                    title = parts[1].strip()
+                
+                # Detectar sesión
+                session_keywords = {
+                    "Practice": "Libres",
+                    "FP1": "Libres 1",
+                    "FP2": "Libres 2",
+                    "FP3": "Libres 3",
+                    "Qualifying": "Clasificación",
+                    "Qualy": "Clasificación",
+                    "Sprint": "Sprint",
+                    "Race": "Carrera",
+                    "Main Race": "Carrera"
+                }
+                
+                for kw, label in session_keywords.items():
+                    if kw.lower() in summary.lower():
+                        session_name = label
+                        title = title.replace(kw, "").strip(" -")
+                        break
+                
+                event_key = f"{category}_{title}_{location}"
+                if event_key not in events_map:
+                    events_map[event_key] = {
+                        "id": f"{category.lower()}_{hash(event_key) & 0xffffffff}",
+                        "category": category,
+                        "title": title,
+                        "circuit": location,
+                        "sessions": []
+                    }
+                
+                events_map[event_key]["sessions"].append({
+                    "id": f"{category.lower()}_s_{hash(summary + dt_iso) & 0xffffffff}",
+                    "name": session_name,
+                    "startUtc": dt_iso
+                })
+
+        for event in events_map.values():
+            event["sessions"].sort(key=lambda x: x["startUtc"])
+            
+    except Exception as e:
+        print(f"Error en {category} (ICS): {e}")
+    
+    return list(events_map.values())
+
+def fetch_standings_f1():
+    standings = []
+    try:
+        res = requests.get("https://api.jolpi.ca/ergast/f1/current/driverStandings.json", timeout=15).json()
+        lists = res["MRData"]["StandingsTable"]["StandingsLists"]
         if lists:
             for d in lists[0]["DriverStandings"]:
                 standings.append({
@@ -53,57 +146,63 @@ def fetch_f1_data():
                     "points": float(d["points"])
                 })
     except Exception as e:
-        print("Error descargando clasificación F1:", e)
-
-    return events, standings
+        print("Error en Standings F1:", e)
+    return standings
 
 def main():
-    f1_events, f1_standings = fetch_f1_data()
+    all_events = []
     
-    # Ejemplo base para MotoGP y WEC (luego puedes conectar sus fuentes .ics o scrapers aquí)
-    extra_events = [
-        {
-            "id": "motogp_sample",
-            "category": "MotoGP",
-            "title": "GP de España - Jerez",
-            "circuit": "Circuito de Jerez - Ángel Nieto",
-            "sessions": [
-                {"id": "mgp_1_qualy", "name": "Clasificación", "startUtc": "2026-11-28T09:50:00Z"},
-                {"id": "mgp_1_sprint", "name": "Carrera Sprint", "startUtc": "2026-11-28T14:00:00Z"},
-                {"id": "mgp_1_race", "name": "Carrera", "startUtc": "2026-11-29T13:00:00Z"}
-            ]
-        },
-        {
-            "id": "wec_sample",
-            "category": "WEC",
-            "title": "8 Horas de Baréin",
-            "circuit": "Bahrain International Circuit",
-            "sessions": [
-                {"id": "wec_1_qualy", "name": "Hyperpole", "startUtc": "2026-11-28T13:00:00Z"},
-                {"id": "wec_1_race", "name": "Carrera (8h)", "startUtc": "2026-11-29T11:00:00Z"}
-            ]
-        }
-    ]
+    for category, url in SOURCES.items():
+        print(f"Procesando {category}...")
+        if "jolpi.ca" in url:
+            all_events.extend(fetch_jolpica_data(category, url))
+        else:
+            all_events.extend(fetch_ics_data(category, url))
+    
+    # Filtrado: ayer a +21 días
+    now = datetime.now(timezone.utc)
+    start_filter = now - timedelta(days=1)
+    end_filter = now + timedelta(days=21)
+    
+    filtered_events = []
+    for event in all_events:
+        # Un evento es válido si ALGUNA de sus sesiones está en el rango
+        valid_sessions = []
+        for s in event["sessions"]:
+            s_dt = parser.isoparse(s["startUtc"])
+            if start_filter <= s_dt <= end_filter:
+                valid_sessions.append(s)
+        
+        if valid_sessions:
+            # Mantener todas las sesiones del evento si al menos una entra en rango? 
+            # O solo las de rango? El usuario pide "guardar únicamente los comprendidos entre ayer y próximos 21 días"
+            # Generalmente se prefiere ver el GP completo si está cerca.
+            # Pero siguiendo instrucción literal:
+            event["sessions"] = valid_sessions
+            filtered_events.append(event)
+
+    # Ordenar por la fecha de la primera sesión
+    filtered_events.sort(key=lambda x: x["sessions"][0]["startUtc"] if x["sessions"] else "9999")
+
+    # Standings (solo F1 por ahora como base real, otros pueden ser placeholders o vacíos)
+    standings_data = {
+        "F1": fetch_standings_f1()
+    }
+    # Añadir llaves vacías para el resto para evitar nulos en Android si se requiere
+    for cat in SOURCES.keys():
+        if cat not in standings_data:
+            standings_data[cat] = []
 
     output = {
-        "updatedAt": datetime.now(timezone.utc).isoformat(),
-        "events": f1_events + extra_events,
-        "standings": {
-            "F1": f1_standings,
-            "MotoGP": [
-                {"position": 1, "driver": "Jorge Martín", "team": "Aprilia Racing", "points": 312.0},
-                {"position": 2, "driver": "Francesco Bagnaia", "team": "Ducati Lenovo", "points": 298.0},
-                {"position": 3, "driver": "Marc Márquez", "team": "Ducati Lenovo", "points": 285.0}
-            ],
-            "WEC": [
-                {"position": 1, "driver": "Estre / Lotterer / Vanthoor", "team": "Porsche Penske #6", "points": 152.0},
-                {"position": 2, "driver": "Fuoco / Molina / Nielsen", "team": "Ferrari AF Corse #50", "points": 134.0}
-            ]
-        }
+        "updatedAt": now.isoformat(),
+        "events": filtered_events,
+        "standings": standings_data
     }
 
     with open("datos.json", "w", encoding="utf-8") as f:
         json.dump(output, f, ensure_ascii=False, indent=2)
+    
+    print(f"Proceso finalizado. {len(filtered_events)} eventos guardados.")
 
 if __name__ == "__main__":
     main()
