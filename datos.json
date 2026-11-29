@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-29T14:46:04.032211+00:00",
+  "updatedAt": "2026-11-29T23:30:47.720256+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -4212,55 +4212,55 @@
         "position": 1,
         "driver": "Andrea Kimi Antonelli",
         "team": "Mercedes",
-        "points": 402.0
+        "points": 427.0
       },
       {
         "position": 2,
         "driver": "Max Verstappen",
         "team": "Red Bull",
-        "points": 304.0
+        "points": 316.0
       },
       {
         "position": 3,
-        "driver": "Lewis Hamilton",
-        "team": "Ferrari",
-        "points": 267.0
+        "driver": "George Russell",
+        "team": "Mercedes",
+        "points": 282.0
       },
       {
         "position": 4,
-        "driver": "George Russell",
-        "team": "Mercedes",
-        "points": 264.0
+        "driver": "Lewis Hamilton",
+        "team": "Ferrari",
+        "points": 275.0
       },
       {
         "position": 5,
         "driver": "Lando Norris",
         "team": "McLaren",
-        "points": 264.0
+        "points": 274.0
       },
       {
         "position": 6,
         "driver": "Charles Leclerc",
         "team": "Ferrari",
-        "points": 250.0
+        "points": 256.0
       },
       {
         "position": 7,
         "driver": "Oscar Piastri",
         "team": "McLaren",
-        "points": 167.0
+        "points": 182.0
       },
       {
         "position": 8,
         "driver": "Isack Hadjar",
         "team": "Red Bull",
-        "points": 122.0
+        "points": 126.0
       },
       {
         "position": 9,
         "driver": "Liam Lawson",
         "team": "RB F1 Team",
-        "points": 89.0
+        "points": 91.0
       },
       {
         "position": 10,
@@ -4290,7 +4290,7 @@
         "position": 14,
         "driver": "Gabriel Bortoleto",
         "team": "Audi",
-        "points": 14.0
+        "points": 15.0
       },
       {
         "position": 15,
