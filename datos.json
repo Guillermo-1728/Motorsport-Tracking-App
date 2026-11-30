@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T13:34:06.041041+00:00",
+  "updatedAt": "2026-11-30T13:38:16.013317+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -103,11 +103,6 @@
           "id": "nascar_2026_0_race",
           "name": "Carrera",
           "startUtc": "2026-02-02T01:00:00Z"
-        },
-        {
-          "id": "nascar_2026_0_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-02-04T23:00:00Z"
         }
       ]
     },
@@ -146,11 +141,6 @@
       "circuit": "Daytona International Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_1_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-02-13T00:00:00Z"
-        },
-        {
           "id": "nascar_2026_1_race",
           "name": "Carrera",
           "startUtc": "2026-02-13T00:00:00Z"
@@ -163,11 +153,6 @@
       "title": "America 250 Florida Duel at DAYTONA",
       "circuit": "Daytona International Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_2_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-02-13T01:45:00Z"
-        },
         {
           "id": "nascar_2026_2_race",
           "name": "Carrera",
@@ -205,11 +190,6 @@
       "circuit": "Daytona International Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_3_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-02-15T18:30:00Z"
-        },
-        {
           "id": "nascar_2026_3_race",
           "name": "Carrera",
           "startUtc": "2026-02-15T18:30:00Z"
@@ -222,11 +202,6 @@
       "title": "Autotrader 400",
       "circuit": "Atlanta Motor Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_4_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-02-21T05:00:00Z"
-        },
         {
           "id": "nascar_2026_4_race",
           "name": "Carrera",
@@ -321,11 +296,6 @@
       "title": "DuraMAX Texas Grand Prix Powered by RelaDyne",
       "circuit": "Circuit of The Americas",
       "sessions": [
-        {
-          "id": "nascar_2026_5_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-02-28T05:00:00Z"
-        },
         {
           "id": "nascar_2026_5_race",
           "name": "Carrera",
@@ -462,11 +432,6 @@
       "circuit": "Phoenix Raceway",
       "sessions": [
         {
-          "id": "nascar_2026_6_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-03-08T16:30:00Z"
-        },
-        {
           "id": "nascar_2026_6_race",
           "name": "Carrera",
           "startUtc": "2026-03-08T19:30:00Z"
@@ -545,11 +510,6 @@
       "title": "Pennzoil 400 presented by Jiffy Lube",
       "circuit": "Las Vegas Motor Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_7_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-03-15T17:00:00Z"
-        },
         {
           "id": "nascar_2026_7_race",
           "name": "Carrera",
@@ -652,11 +612,6 @@
       "title": "Goodyear 400",
       "circuit": "Darlington Raceway",
       "sessions": [
-        {
-          "id": "nascar_2026_8_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-03-22T19:00:00Z"
-        },
         {
           "id": "nascar_2026_8_race",
           "name": "Carrera",
@@ -802,24 +757,6 @@
       ]
     },
     {
-      "id": "nascar_2026_9_cook_out_400",
-      "category": "NASCAR",
-      "title": "Cook Out 400",
-      "circuit": "Martinsville Speedway",
-      "sessions": [
-        {
-          "id": "nascar_2026_9_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-03-28T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_9_race",
-          "name": "Carrera",
-          "startUtc": "2026-03-29T19:30:00Z"
-        }
-      ]
-    },
-    {
       "id": "gtwc_2026_1_sonoma",
       "category": "GTWC",
       "title": "Sonoma Raceway",
@@ -834,6 +771,19 @@
           "id": "gtwc_2026_1_race2",
           "name": "Carrera 2",
           "startUtc": "2026-03-29T21:15:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_9_cook_out_400",
+      "category": "NASCAR",
+      "title": "Cook Out 400",
+      "circuit": "Martinsville Speedway",
+      "sessions": [
+        {
+          "id": "nascar_2026_9_race",
+          "name": "Carrera",
+          "startUtc": "2026-03-29T19:30:00Z"
         }
       ]
     },
@@ -869,11 +819,6 @@
       "title": "Food City 500",
       "circuit": "Bristol Motor Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_10_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-04-12T19:00:00Z"
-        },
         {
           "id": "nascar_2026_10_race",
           "name": "Carrera",
@@ -915,24 +860,6 @@
       ]
     },
     {
-      "id": "nascar_2026_11_adventhealth_400",
-      "category": "NASCAR",
-      "title": "AdventHealth 400",
-      "circuit": "Kansas Speedway",
-      "sessions": [
-        {
-          "id": "nascar_2026_11_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-04-18T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_11_race",
-          "name": "Carrera",
-          "startUtc": "2026-04-19T18:00:00Z"
-        }
-      ]
-    },
-    {
       "id": "wec_2026_2_imola",
       "category": "WEC",
       "title": "6 Horas de Imola",
@@ -947,6 +874,19 @@
           "id": "wec_2026_2_race",
           "name": "Carrera",
           "startUtc": "2026-04-19T11:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_11_adventhealth_400",
+      "category": "NASCAR",
+      "title": "AdventHealth 400",
+      "circuit": "Kansas Speedway",
+      "sessions": [
+        {
+          "id": "nascar_2026_11_race",
+          "name": "Carrera",
+          "startUtc": "2026-04-19T18:00:00Z"
         }
       ]
     },
@@ -1004,11 +944,6 @@
       "title": "Jack Link's 500",
       "circuit": "Talladega Superspeedway",
       "sessions": [
-        {
-          "id": "nascar_2026_12_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-04-25T04:00:00Z"
-        },
         {
           "id": "nascar_2026_12_race",
           "name": "Carrera",
@@ -1135,11 +1070,6 @@
       "circuit": "Texas Motor Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_13_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-05-03T18:30:00Z"
-        },
-        {
           "id": "nascar_2026_13_race",
           "name": "Carrera",
           "startUtc": "2026-05-03T19:30:00Z"
@@ -1246,11 +1176,6 @@
       "title": "Go Bowling at The Glen",
       "circuit": "Watkins Glen International",
       "sessions": [
-        {
-          "id": "nascar_2026_14_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-05-10T19:00:00Z"
-        },
         {
           "id": "nascar_2026_14_race",
           "name": "Carrera",
@@ -1420,11 +1345,6 @@
           "id": "nascar_2026_15_race",
           "name": "Carrera",
           "startUtc": "2026-05-17T17:00:00Z"
-        },
-        {
-          "id": "nascar_2026_15_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-05-17T18:30:00Z"
         }
       ]
     },
@@ -1495,11 +1415,6 @@
       "title": "Coca-Cola 600",
       "circuit": "Charlotte Motor Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_16_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-05-23T04:00:00Z"
-        },
         {
           "id": "nascar_2026_16_race",
           "name": "Carrera",
@@ -1589,24 +1504,6 @@
       ]
     },
     {
-      "id": "nascar_2026_17_cracker_barrel_400",
-      "category": "NASCAR",
-      "title": "Cracker Barrel 400",
-      "circuit": "Nashville Superspeedway",
-      "sessions": [
-        {
-          "id": "nascar_2026_17_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-05-30T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_17_race",
-          "name": "Carrera",
-          "startUtc": "2026-05-31T23:00:00Z"
-        }
-      ]
-    },
-    {
       "id": "gtwce_2026_2_monza",
       "category": "GTWCE",
       "title": "3 Horas de Monza",
@@ -1616,6 +1513,19 @@
           "id": "gtwce_2026_2_race",
           "name": "Carrera",
           "startUtc": "2026-05-31T13:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_17_cracker_barrel_400",
+      "category": "NASCAR",
+      "title": "Cracker Barrel 400",
+      "circuit": "Nashville Superspeedway",
+      "sessions": [
+        {
+          "id": "nascar_2026_17_race",
+          "name": "Carrera",
+          "startUtc": "2026-05-31T23:00:00Z"
         }
       ]
     },
@@ -1796,11 +1706,6 @@
       "circuit": "Michigan International Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_18_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-06-07T19:00:00Z"
-        },
-        {
           "id": "nascar_2026_18_race",
           "name": "Carrera",
           "startUtc": "2026-06-07T19:00:00Z"
@@ -1924,11 +1829,6 @@
           "id": "nascar_2026_19_race",
           "name": "Carrera",
           "startUtc": "2026-06-14T17:00:00Z"
-        },
-        {
-          "id": "nascar_2026_19_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-06-14T19:00:00Z"
         }
       ]
     },
@@ -2047,11 +1947,6 @@
       "title": "Anduril 250",
       "circuit": "San Diego Street Course",
       "sessions": [
-        {
-          "id": "nascar_2026_20_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-06-20T04:00:00Z"
-        },
         {
           "id": "nascar_2026_20_race",
           "name": "Carrera",
@@ -2228,11 +2123,6 @@
       "title": "Toyota / Save Mart 350",
       "circuit": "Sonoma Raceway",
       "sessions": [
-        {
-          "id": "nascar_2026_21_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-06-28T16:30:00Z"
-        },
         {
           "id": "nascar_2026_21_race",
           "name": "Carrera",
@@ -2420,11 +2310,6 @@
       "circuit": "Chicagoland Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_22_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-07-05T21:00:00Z"
-        },
-        {
           "id": "nascar_2026_22_race",
           "name": "Carrera",
           "startUtc": "2026-07-05T22:00:00Z"
@@ -2503,11 +2388,6 @@
       "title": "Quaker State 400 Available at Walmart",
       "circuit": "Atlanta Motor Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_23_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-07-12T21:00:00Z"
-        },
         {
           "id": "nascar_2026_23_race",
           "name": "Carrera",
@@ -2643,11 +2523,6 @@
       "title": "Window World 450",
       "circuit": "North Wilkesboro Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_24_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-07-19T04:00:00Z"
-        },
         {
           "id": "nascar_2026_24_race",
           "name": "Carrera",
@@ -2797,11 +2672,6 @@
       "circuit": "Indianapolis Motor Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_25_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-07-26T18:00:00Z"
-        },
-        {
           "id": "nascar_2026_25_race",
           "name": "Carrera",
           "startUtc": "2026-07-26T18:00:00Z"
@@ -2896,11 +2766,6 @@
       "circuit": "Iowa Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_26_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-08-09T18:30:00Z"
-        },
-        {
           "id": "nascar_2026_26_race",
           "name": "Carrera",
           "startUtc": "2026-08-09T19:30:00Z"
@@ -2974,11 +2839,6 @@
       "title": "Cook Out 400",
       "circuit": "Richmond Raceway",
       "sessions": [
-        {
-          "id": "nascar_2026_27_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-08-15T23:00:00Z"
-        },
         {
           "id": "nascar_2026_27_race",
           "name": "Carrera",
@@ -3085,11 +2945,6 @@
           "id": "nascar_2026_28_race",
           "name": "Carrera",
           "startUtc": "2026-08-23T18:00:00Z"
-        },
-        {
-          "id": "nascar_2026_28_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-08-23T19:00:00Z"
         }
       ]
     },
@@ -3193,11 +3048,6 @@
       "title": "Coke Zero Sugar 400",
       "circuit": "Daytona International Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_29_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-08-29T23:30:00Z"
-        },
         {
           "id": "nascar_2026_29_race",
           "name": "Carrera",
@@ -3328,24 +3178,6 @@
       ]
     },
     {
-      "id": "nascar_2026_30_cook_out_southern_500",
-      "category": "NASCAR",
-      "title": "Cook Out Southern 500",
-      "circuit": "Darlington Raceway",
-      "sessions": [
-        {
-          "id": "nascar_2026_30_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-09-05T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_30_race",
-          "name": "Carrera",
-          "startUtc": "2026-09-06T21:00:00Z"
-        }
-      ]
-    },
-    {
       "id": "wec_2026_6_cota",
       "category": "WEC",
       "title": "Lone Star Le Mans (COTA)",
@@ -3360,6 +3192,19 @@
           "id": "wec_2026_6_race",
           "name": "Carrera",
           "startUtc": "2026-09-06T18:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_30_cook_out_southern_500",
+      "category": "NASCAR",
+      "title": "Cook Out Southern 500",
+      "circuit": "Darlington Raceway",
+      "sessions": [
+        {
+          "id": "nascar_2026_30_race",
+          "name": "Carrera",
+          "startUtc": "2026-09-06T21:00:00Z"
         }
       ]
     },
@@ -3507,32 +3352,9 @@
       "circuit": "World Wide Technology Raceway",
       "sessions": [
         {
-          "id": "nascar_2026_31_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-09-13T19:00:00Z"
-        },
-        {
           "id": "nascar_2026_31_race",
           "name": "Carrera",
           "startUtc": "2026-09-13T19:00:00Z"
-        }
-      ]
-    },
-    {
-      "id": "nascar_2026_32_bass_pro_shops_night_race",
-      "category": "NASCAR",
-      "title": "Bass Pro Shops Night Race",
-      "circuit": "Bristol Motor Speedway",
-      "sessions": [
-        {
-          "id": "nascar_2026_32_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-09-18T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_32_race",
-          "name": "Carrera",
-          "startUtc": "2026-09-19T23:30:00Z"
         }
       ]
     },
@@ -3581,6 +3403,19 @@
           "id": "motogp_2026_14_race",
           "name": "Carrera",
           "startUtc": "2026-09-20T12:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_32_bass_pro_shops_night_race",
+      "category": "NASCAR",
+      "title": "Bass Pro Shops Night Race",
+      "circuit": "Bristol Motor Speedway",
+      "sessions": [
+        {
+          "id": "nascar_2026_32_race",
+          "name": "Carrera",
+          "startUtc": "2026-09-19T23:30:00Z"
         }
       ]
     },
@@ -3646,24 +3481,6 @@
       ]
     },
     {
-      "id": "nascar_2026_33_hollywood_casino_400",
-      "category": "NASCAR",
-      "title": "Hollywood Casino 400 ",
-      "circuit": "Kansas Speedway",
-      "sessions": [
-        {
-          "id": "nascar_2026_33_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-09-26T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_33_race",
-          "name": "Carrera",
-          "startUtc": "2026-09-27T19:00:00Z"
-        }
-      ]
-    },
-    {
       "id": "wec_2026_7_fuji",
       "category": "WEC",
       "title": "6 Horas de Fuji",
@@ -3678,6 +3495,19 @@
           "id": "wec_2026_7_race",
           "name": "Carrera",
           "startUtc": "2026-09-27T02:00:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_33_hollywood_casino_400",
+      "category": "NASCAR",
+      "title": "Hollywood Casino 400 ",
+      "circuit": "Kansas Speedway",
+      "sessions": [
+        {
+          "id": "nascar_2026_33_race",
+          "name": "Carrera",
+          "startUtc": "2026-09-27T19:00:00Z"
         }
       ]
     },
@@ -3795,11 +3625,6 @@
       "circuit": "Las Vegas Motor Speedway",
       "sessions": [
         {
-          "id": "nascar_2026_34_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-10-04T18:30:00Z"
-        },
-        {
           "id": "nascar_2026_34_race",
           "name": "Carrera",
           "startUtc": "2026-10-04T21:30:00Z"
@@ -3888,24 +3713,6 @@
       ]
     },
     {
-      "id": "nascar_2026_35_bank_of_america_400",
-      "category": "NASCAR",
-      "title": "Bank of America 400",
-      "circuit": "Charlotte Motor Speedway",
-      "sessions": [
-        {
-          "id": "nascar_2026_35_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-10-10T04:00:00Z"
-        },
-        {
-          "id": "nascar_2026_35_race",
-          "name": "Carrera",
-          "startUtc": "2026-10-11T19:00:00Z"
-        }
-      ]
-    },
-    {
       "id": "supercars_2026_1_bathurst",
       "category": "Supercars",
       "title": "Repco Bathurst 1000",
@@ -3937,6 +3744,19 @@
       ]
     },
     {
+      "id": "nascar_2026_35_bank_of_america_400",
+      "category": "NASCAR",
+      "title": "Bank of America 400",
+      "circuit": "Charlotte Motor Speedway",
+      "sessions": [
+        {
+          "id": "nascar_2026_35_race",
+          "name": "Carrera",
+          "startUtc": "2026-10-11T19:00:00Z"
+        }
+      ]
+    },
+    {
       "id": "elms_2026_2_portimao",
       "category": "ELMS",
       "title": "4 Horas de Portimão",
@@ -3955,11 +3775,6 @@
       "title": "Freeway Insurance 500",
       "circuit": "Phoenix Raceway",
       "sessions": [
-        {
-          "id": "nascar_2026_36_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-10-18T16:00:00Z"
-        },
         {
           "id": "nascar_2026_36_race",
           "name": "Carrera",
@@ -4055,11 +3870,6 @@
       "circuit": "Talladega Superspeedway",
       "sessions": [
         {
-          "id": "nascar_2026_37_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-10-25T17:00:00Z"
-        },
-        {
           "id": "nascar_2026_37_race",
           "name": "Carrera",
           "startUtc": "2026-10-25T18:00:00Z"
@@ -4153,11 +3963,6 @@
       "title": "Xfinity 500",
       "circuit": "Martinsville Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_38_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-11-01T19:00:00Z"
-        },
         {
           "id": "nascar_2026_38_race",
           "name": "Carrera",
@@ -4270,11 +4075,6 @@
       "title": "NASCAR Cup Series Championship Race",
       "circuit": "Homestead-Miami Speedway",
       "sessions": [
-        {
-          "id": "nascar_2026_39_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-11-08T20:00:00Z"
-        },
         {
           "id": "nascar_2026_39_race",
           "name": "Carrera",

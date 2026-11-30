@@ -158,29 +158,18 @@ def fetch_nascar(year: int) -> list:
             if not iso_dt:
                 continue
 
-            sessions = []
-            if r.get("qualifying_date"):
-                q_iso = to_utc_iso(r["qualifying_date"], default_tz=nascar_tz)
-                if q_iso:
-                    sessions.append({
-                        "id": f"nascar_{year}_{idx}_qualy",
-                        "name": "Clasificación",
-                        "startUtc": q_iso,
-                    })
-
-            sessions.append({
-                "id": f"nascar_{year}_{idx}_race",
-                "name": "Carrera",
-                "startUtc": iso_dt,
-            })
-            sessions.sort(key=lambda x: x["startUtc"])
-
             events.append({
                 "id": f"nascar_{year}_{idx}_{slugify(title)}",
                 "category": "NASCAR",
                 "title": title,
                 "circuit": circuit,
-                "sessions": sessions,
+                "sessions": [
+                    {
+                        "id": f"nascar_{year}_{idx}_race",
+                        "name": "Carrera",
+                        "startUtc": iso_dt,
+                    }
+                ],
             })
 
         print(f"[OK] NASCAR: {len(events)} eventos descargados.")
