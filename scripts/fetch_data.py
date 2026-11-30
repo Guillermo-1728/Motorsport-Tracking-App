@@ -3,6 +3,7 @@ import os
 import re
 import requests
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 from dateutil import parser as date_parser
 
 NOW_UTC = datetime.now(timezone.utc)
@@ -44,7 +45,7 @@ def slugify(text: str) -> str:
     return re.sub(r"[^a-z0-9]+", "_", text.lower()).strip("_")
 
 
-def to_utc_iso(dt_val) -> str | None:
+def to_utc_iso(dt_val, default_tz=timezone.utc) -> str | None:
     if not dt_val:
         return None
     try:
@@ -53,13 +54,13 @@ def to_utc_iso(dt_val) -> str | None:
         elif isinstance(dt_val, datetime):
             dt = dt_val
         else:
-            dt = datetime(dt_val.year, dt_val.month, dt_val.day, 14, 0, tzinfo=timezone.utc)
+            dt = datetime(dt_val.year, dt_val.month, dt_val.day, 14, 0, tzinfo=default_tz)
 
         if dt.tzinfo is None:
-            dt = dt.replace(tzinfo=timezone.utc)
-        else:
-            dt = dt.astimezone(timezone.utc)
-        return dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+            dt = dt.replace(tzinfo=default_tz)
+
+        dt_utc = dt.astimezone(timezone.utc)
+        return dt_utc.strftime("%Y-%m-%dT%H:%M:%SZ")
     except Exception:
         return None
 
@@ -139,6 +140,7 @@ def fetch_category_from_sportstimes(category: str, slug: str, year: int) -> list
 
 def fetch_nascar(year: int) -> list:
     url = f"https://cf.nascar.com/cacher/{year}/race_list_basic.json"
+    nascar_tz = ZoneInfo("America/New_York")
     events = []
     try:
         resp = requests.get(url, headers=HEADERS, timeout=15)
@@ -152,13 +154,13 @@ def fetch_nascar(year: int) -> list:
             title = r.get("race_name") or f"NASCAR Ronda {idx + 1}"
             circuit = r.get("track_name") or "Óvalo NASCAR"
             raw_dt = r.get("date_scheduled") or r.get("race_date")
-            iso_dt = to_utc_iso(raw_dt)
+            iso_dt = to_utc_iso(raw_dt, default_tz=nascar_tz)
             if not iso_dt:
                 continue
 
             sessions = []
             if r.get("qualifying_date"):
-                q_iso = to_utc_iso(r["qualifying_date"])
+                q_iso = to_utc_iso(r["qualifying_date"], default_tz=nascar_tz)
                 if q_iso:
                     sessions.append({
                         "id": f"nascar_{year}_{idx}_qualy",
@@ -224,7 +226,7 @@ def main():
     for category, slug in SPORTSTIMES_SOURCES.items():
         all_events.extend(fetch_category_from_sportstimes(category, slug, current_year))
 
-    # 2. NASCAR (Feed oficial JSON)
+    # 2. NASCAR (Feed oficial JSON con conversión ET -> UTC)
     all_events.extend(fetch_nascar(current_year))
 
     # 3. Resistencia, GT y Turismos (Archivo estático local)

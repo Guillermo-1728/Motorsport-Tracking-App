@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T13:22:00.801624+00:00",
+  "updatedAt": "2026-11-30T13:34:06.041041+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -102,12 +102,12 @@
         {
           "id": "nascar_2026_0_race",
           "name": "Carrera",
-          "startUtc": "2026-02-01T20:00:00Z"
+          "startUtc": "2026-02-02T01:00:00Z"
         },
         {
           "id": "nascar_2026_0_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-02-04T18:00:00Z"
+          "startUtc": "2026-02-04T23:00:00Z"
         }
       ]
     },
@@ -148,12 +148,12 @@
         {
           "id": "nascar_2026_1_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-02-12T19:00:00Z"
+          "startUtc": "2026-02-13T00:00:00Z"
         },
         {
           "id": "nascar_2026_1_race",
           "name": "Carrera",
-          "startUtc": "2026-02-12T19:00:00Z"
+          "startUtc": "2026-02-13T00:00:00Z"
         }
       ]
     },
@@ -166,12 +166,12 @@
         {
           "id": "nascar_2026_2_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-02-12T20:45:00Z"
+          "startUtc": "2026-02-13T01:45:00Z"
         },
         {
           "id": "nascar_2026_2_race",
           "name": "Carrera",
-          "startUtc": "2026-02-12T20:45:00Z"
+          "startUtc": "2026-02-13T01:45:00Z"
         }
       ]
     },
@@ -207,12 +207,12 @@
         {
           "id": "nascar_2026_3_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-02-15T13:30:00Z"
+          "startUtc": "2026-02-15T18:30:00Z"
         },
         {
           "id": "nascar_2026_3_race",
           "name": "Carrera",
-          "startUtc": "2026-02-15T13:30:00Z"
+          "startUtc": "2026-02-15T18:30:00Z"
         }
       ]
     },
@@ -225,12 +225,12 @@
         {
           "id": "nascar_2026_4_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-02-21T00:00:00Z"
+          "startUtc": "2026-02-21T05:00:00Z"
         },
         {
           "id": "nascar_2026_4_race",
           "name": "Carrera",
-          "startUtc": "2026-02-22T15:00:00Z"
+          "startUtc": "2026-02-22T20:00:00Z"
         }
       ]
     },
@@ -324,12 +324,12 @@
         {
           "id": "nascar_2026_5_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-02-28T00:00:00Z"
+          "startUtc": "2026-02-28T05:00:00Z"
         },
         {
           "id": "nascar_2026_5_race",
           "name": "Carrera",
-          "startUtc": "2026-03-01T15:30:00Z"
+          "startUtc": "2026-03-01T20:30:00Z"
         }
       ]
     },
@@ -464,12 +464,12 @@
         {
           "id": "nascar_2026_6_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-03-08T12:30:00Z"
+          "startUtc": "2026-03-08T16:30:00Z"
         },
         {
           "id": "nascar_2026_6_race",
           "name": "Carrera",
-          "startUtc": "2026-03-08T15:30:00Z"
+          "startUtc": "2026-03-08T19:30:00Z"
         }
       ]
     },
@@ -548,12 +548,12 @@
         {
           "id": "nascar_2026_7_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-03-15T13:00:00Z"
+          "startUtc": "2026-03-15T17:00:00Z"
         },
         {
           "id": "nascar_2026_7_race",
           "name": "Carrera",
-          "startUtc": "2026-03-15T16:00:00Z"
+          "startUtc": "2026-03-15T20:00:00Z"
         }
       ]
     },
@@ -655,12 +655,12 @@
         {
           "id": "nascar_2026_8_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-03-22T15:00:00Z"
+          "startUtc": "2026-03-22T19:00:00Z"
         },
         {
           "id": "nascar_2026_8_race",
           "name": "Carrera",
-          "startUtc": "2026-03-22T15:00:00Z"
+          "startUtc": "2026-03-22T19:00:00Z"
         }
       ]
     },
@@ -810,12 +810,12 @@
         {
           "id": "nascar_2026_9_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-03-28T00:00:00Z"
+          "startUtc": "2026-03-28T04:00:00Z"
         },
         {
           "id": "nascar_2026_9_race",
           "name": "Carrera",
-          "startUtc": "2026-03-29T15:30:00Z"
+          "startUtc": "2026-03-29T19:30:00Z"
         }
       ]
     },
@@ -872,12 +872,12 @@
         {
           "id": "nascar_2026_10_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-04-12T15:00:00Z"
+          "startUtc": "2026-04-12T19:00:00Z"
         },
         {
           "id": "nascar_2026_10_race",
           "name": "Carrera",
-          "startUtc": "2026-04-12T15:00:00Z"
+          "startUtc": "2026-04-12T19:00:00Z"
         }
       ]
     },
@@ -923,12 +923,12 @@
         {
           "id": "nascar_2026_11_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-04-18T00:00:00Z"
+          "startUtc": "2026-04-18T04:00:00Z"
         },
         {
           "id": "nascar_2026_11_race",
           "name": "Carrera",
-          "startUtc": "2026-04-19T14:00:00Z"
+          "startUtc": "2026-04-19T18:00:00Z"
         }
       ]
     },
@@ -1007,12 +1007,12 @@
         {
           "id": "nascar_2026_12_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-04-25T00:00:00Z"
+          "startUtc": "2026-04-25T04:00:00Z"
         },
         {
           "id": "nascar_2026_12_race",
           "name": "Carrera",
-          "startUtc": "2026-04-26T15:00:00Z"
+          "startUtc": "2026-04-26T19:00:00Z"
         }
       ]
     },
@@ -1137,12 +1137,12 @@
         {
           "id": "nascar_2026_13_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-05-03T14:30:00Z"
+          "startUtc": "2026-05-03T18:30:00Z"
         },
         {
           "id": "nascar_2026_13_race",
           "name": "Carrera",
-          "startUtc": "2026-05-03T15:30:00Z"
+          "startUtc": "2026-05-03T19:30:00Z"
         }
       ]
     },
@@ -1249,12 +1249,12 @@
         {
           "id": "nascar_2026_14_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-05-10T15:00:00Z"
+          "startUtc": "2026-05-10T19:00:00Z"
         },
         {
           "id": "nascar_2026_14_race",
           "name": "Carrera",
-          "startUtc": "2026-05-10T15:00:00Z"
+          "startUtc": "2026-05-10T19:00:00Z"
         }
       ]
     },
@@ -1419,12 +1419,12 @@
         {
           "id": "nascar_2026_15_race",
           "name": "Carrera",
-          "startUtc": "2026-05-17T13:00:00Z"
+          "startUtc": "2026-05-17T17:00:00Z"
         },
         {
           "id": "nascar_2026_15_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-05-17T14:30:00Z"
+          "startUtc": "2026-05-17T18:30:00Z"
         }
       ]
     },
@@ -1498,12 +1498,12 @@
         {
           "id": "nascar_2026_16_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-05-23T00:00:00Z"
+          "startUtc": "2026-05-23T04:00:00Z"
         },
         {
           "id": "nascar_2026_16_race",
           "name": "Carrera",
-          "startUtc": "2026-05-24T18:00:00Z"
+          "startUtc": "2026-05-24T22:00:00Z"
         }
       ]
     },
@@ -1597,12 +1597,12 @@
         {
           "id": "nascar_2026_17_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-05-30T00:00:00Z"
+          "startUtc": "2026-05-30T04:00:00Z"
         },
         {
           "id": "nascar_2026_17_race",
           "name": "Carrera",
-          "startUtc": "2026-05-31T19:00:00Z"
+          "startUtc": "2026-05-31T23:00:00Z"
         }
       ]
     },
@@ -1798,12 +1798,12 @@
         {
           "id": "nascar_2026_18_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-06-07T15:00:00Z"
+          "startUtc": "2026-06-07T19:00:00Z"
         },
         {
           "id": "nascar_2026_18_race",
           "name": "Carrera",
-          "startUtc": "2026-06-07T15:00:00Z"
+          "startUtc": "2026-06-07T19:00:00Z"
         }
       ]
     },
@@ -1923,12 +1923,12 @@
         {
           "id": "nascar_2026_19_race",
           "name": "Carrera",
-          "startUtc": "2026-06-14T13:00:00Z"
+          "startUtc": "2026-06-14T17:00:00Z"
         },
         {
           "id": "nascar_2026_19_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-06-14T15:00:00Z"
+          "startUtc": "2026-06-14T19:00:00Z"
         }
       ]
     },
@@ -2050,12 +2050,12 @@
         {
           "id": "nascar_2026_20_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-06-20T00:00:00Z"
+          "startUtc": "2026-06-20T04:00:00Z"
         },
         {
           "id": "nascar_2026_20_race",
           "name": "Carrera",
-          "startUtc": "2026-06-21T16:00:00Z"
+          "startUtc": "2026-06-21T20:00:00Z"
         }
       ]
     },
@@ -2210,24 +2210,6 @@
       ]
     },
     {
-      "id": "nascar_2026_21_toyota_save_mart_350",
-      "category": "NASCAR",
-      "title": "Toyota / Save Mart 350",
-      "circuit": "Sonoma Raceway",
-      "sessions": [
-        {
-          "id": "nascar_2026_21_qualy",
-          "name": "Clasificación",
-          "startUtc": "2026-06-28T12:30:00Z"
-        },
-        {
-          "id": "nascar_2026_21_race",
-          "name": "Carrera",
-          "startUtc": "2026-06-28T15:30:00Z"
-        }
-      ]
-    },
-    {
       "id": "imsa_2026_3_watkins",
       "category": "IMSA",
       "title": "6 Horas de Watkins Glen",
@@ -2237,6 +2219,24 @@
           "id": "imsa_2026_3_race",
           "name": "Carrera",
           "startUtc": "2026-06-28T15:10:00Z"
+        }
+      ]
+    },
+    {
+      "id": "nascar_2026_21_toyota_save_mart_350",
+      "category": "NASCAR",
+      "title": "Toyota / Save Mart 350",
+      "circuit": "Sonoma Raceway",
+      "sessions": [
+        {
+          "id": "nascar_2026_21_qualy",
+          "name": "Clasificación",
+          "startUtc": "2026-06-28T16:30:00Z"
+        },
+        {
+          "id": "nascar_2026_21_race",
+          "name": "Carrera",
+          "startUtc": "2026-06-28T19:30:00Z"
         }
       ]
     },
@@ -2422,12 +2422,12 @@
         {
           "id": "nascar_2026_22_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-07-05T17:00:00Z"
+          "startUtc": "2026-07-05T21:00:00Z"
         },
         {
           "id": "nascar_2026_22_race",
           "name": "Carrera",
-          "startUtc": "2026-07-05T18:00:00Z"
+          "startUtc": "2026-07-05T22:00:00Z"
         }
       ]
     },
@@ -2506,12 +2506,12 @@
         {
           "id": "nascar_2026_23_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-07-12T17:00:00Z"
+          "startUtc": "2026-07-12T21:00:00Z"
         },
         {
           "id": "nascar_2026_23_race",
           "name": "Carrera",
-          "startUtc": "2026-07-12T19:00:00Z"
+          "startUtc": "2026-07-12T23:00:00Z"
         }
       ]
     },
@@ -2646,12 +2646,12 @@
         {
           "id": "nascar_2026_24_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-07-19T00:00:00Z"
+          "startUtc": "2026-07-19T04:00:00Z"
         },
         {
           "id": "nascar_2026_24_race",
           "name": "Carrera",
-          "startUtc": "2026-07-19T19:00:00Z"
+          "startUtc": "2026-07-19T23:00:00Z"
         }
       ]
     },
@@ -2799,12 +2799,12 @@
         {
           "id": "nascar_2026_25_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-07-26T14:00:00Z"
+          "startUtc": "2026-07-26T18:00:00Z"
         },
         {
           "id": "nascar_2026_25_race",
           "name": "Carrera",
-          "startUtc": "2026-07-26T14:00:00Z"
+          "startUtc": "2026-07-26T18:00:00Z"
         }
       ]
     },
@@ -2898,12 +2898,12 @@
         {
           "id": "nascar_2026_26_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-08-09T14:30:00Z"
+          "startUtc": "2026-08-09T18:30:00Z"
         },
         {
           "id": "nascar_2026_26_race",
           "name": "Carrera",
-          "startUtc": "2026-08-09T15:30:00Z"
+          "startUtc": "2026-08-09T19:30:00Z"
         }
       ]
     },
@@ -2977,12 +2977,12 @@
         {
           "id": "nascar_2026_27_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-08-15T19:00:00Z"
+          "startUtc": "2026-08-15T23:00:00Z"
         },
         {
           "id": "nascar_2026_27_race",
           "name": "Carrera",
-          "startUtc": "2026-08-15T19:00:00Z"
+          "startUtc": "2026-08-15T23:00:00Z"
         }
       ]
     },
@@ -3084,12 +3084,12 @@
         {
           "id": "nascar_2026_28_race",
           "name": "Carrera",
-          "startUtc": "2026-08-23T14:00:00Z"
+          "startUtc": "2026-08-23T18:00:00Z"
         },
         {
           "id": "nascar_2026_28_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-08-23T15:00:00Z"
+          "startUtc": "2026-08-23T19:00:00Z"
         }
       ]
     },
@@ -3196,12 +3196,12 @@
         {
           "id": "nascar_2026_29_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-08-29T19:30:00Z"
+          "startUtc": "2026-08-29T23:30:00Z"
         },
         {
           "id": "nascar_2026_29_race",
           "name": "Carrera",
-          "startUtc": "2026-08-29T19:30:00Z"
+          "startUtc": "2026-08-29T23:30:00Z"
         }
       ]
     },
@@ -3336,12 +3336,12 @@
         {
           "id": "nascar_2026_30_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-09-05T00:00:00Z"
+          "startUtc": "2026-09-05T04:00:00Z"
         },
         {
           "id": "nascar_2026_30_race",
           "name": "Carrera",
-          "startUtc": "2026-09-06T17:00:00Z"
+          "startUtc": "2026-09-06T21:00:00Z"
         }
       ]
     },
@@ -3509,12 +3509,12 @@
         {
           "id": "nascar_2026_31_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-09-13T15:00:00Z"
+          "startUtc": "2026-09-13T19:00:00Z"
         },
         {
           "id": "nascar_2026_31_race",
           "name": "Carrera",
-          "startUtc": "2026-09-13T15:00:00Z"
+          "startUtc": "2026-09-13T19:00:00Z"
         }
       ]
     },
@@ -3527,12 +3527,12 @@
         {
           "id": "nascar_2026_32_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-09-18T00:00:00Z"
+          "startUtc": "2026-09-18T04:00:00Z"
         },
         {
           "id": "nascar_2026_32_race",
           "name": "Carrera",
-          "startUtc": "2026-09-19T19:30:00Z"
+          "startUtc": "2026-09-19T23:30:00Z"
         }
       ]
     },
@@ -3654,12 +3654,12 @@
         {
           "id": "nascar_2026_33_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-09-26T00:00:00Z"
+          "startUtc": "2026-09-26T04:00:00Z"
         },
         {
           "id": "nascar_2026_33_race",
           "name": "Carrera",
-          "startUtc": "2026-09-27T15:00:00Z"
+          "startUtc": "2026-09-27T19:00:00Z"
         }
       ]
     },
@@ -3797,12 +3797,12 @@
         {
           "id": "nascar_2026_34_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-10-04T14:30:00Z"
+          "startUtc": "2026-10-04T18:30:00Z"
         },
         {
           "id": "nascar_2026_34_race",
           "name": "Carrera",
-          "startUtc": "2026-10-04T17:30:00Z"
+          "startUtc": "2026-10-04T21:30:00Z"
         }
       ]
     },
@@ -3896,12 +3896,12 @@
         {
           "id": "nascar_2026_35_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-10-10T00:00:00Z"
+          "startUtc": "2026-10-10T04:00:00Z"
         },
         {
           "id": "nascar_2026_35_race",
           "name": "Carrera",
-          "startUtc": "2026-10-11T15:00:00Z"
+          "startUtc": "2026-10-11T19:00:00Z"
         }
       ]
     },
@@ -3958,12 +3958,12 @@
         {
           "id": "nascar_2026_36_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-10-18T12:00:00Z"
+          "startUtc": "2026-10-18T16:00:00Z"
         },
         {
           "id": "nascar_2026_36_race",
           "name": "Carrera",
-          "startUtc": "2026-10-18T15:00:00Z"
+          "startUtc": "2026-10-18T19:00:00Z"
         }
       ]
     },
@@ -4057,12 +4057,12 @@
         {
           "id": "nascar_2026_37_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-10-25T13:00:00Z"
+          "startUtc": "2026-10-25T17:00:00Z"
         },
         {
           "id": "nascar_2026_37_race",
           "name": "Carrera",
-          "startUtc": "2026-10-25T14:00:00Z"
+          "startUtc": "2026-10-25T18:00:00Z"
         }
       ]
     },
@@ -4156,12 +4156,12 @@
         {
           "id": "nascar_2026_38_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-11-01T14:00:00Z"
+          "startUtc": "2026-11-01T19:00:00Z"
         },
         {
           "id": "nascar_2026_38_race",
           "name": "Carrera",
-          "startUtc": "2026-11-01T14:00:00Z"
+          "startUtc": "2026-11-01T19:00:00Z"
         }
       ]
     },
@@ -4273,12 +4273,12 @@
         {
           "id": "nascar_2026_39_qualy",
           "name": "Clasificación",
-          "startUtc": "2026-11-08T15:00:00Z"
+          "startUtc": "2026-11-08T20:00:00Z"
         },
         {
           "id": "nascar_2026_39_race",
           "name": "Carrera",
-          "startUtc": "2026-11-08T15:00:00Z"
+          "startUtc": "2026-11-08T20:00:00Z"
         }
       ]
     },
