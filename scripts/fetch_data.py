@@ -10,37 +10,38 @@ HEADERS = {
     "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) MotorsportTrackingApp/1.0"
 }
 
-# 1. Categorías ya verificadas en sportstimes/f1 (JSON uniforme)
+# 1. Categorías en sportstimes/f1 (JSON uniforme y fiable)
 SPORTSTIMES_SOURCES = {
     "F1": "f1",
     "F2": "f2",
     "F3": "f3",
     "MotoGP": "motogp",
+    "WEC": "wec",
     "IndyCar": "indycar",
     "Formula E": "fe",
 }
 
-# 2. Categorías de resistencia, GT y turismos vía feeds .ics públicos en GitHub / oficiales
-# (Usan el estándar iCalendar VEVENT con fechas UTC)
+# 2. Categorías de resistencia, GT y turismos vía feeds .ics públicos reales
 ICS_SOURCES = {
-    "WEC": [
-        "https://raw.githubusercontent.com/sportstimes/wec/main/_db/wec/2026.ics",
-        "https://ics.ecal.com/ecal-sub/65e0b8c9e5b8d90008b8a1b2/FIA%20WEC.ics",
-    ],
     "IMSA": [
-        "https://ics.ecal.com/ecal-sub/65e0b91de5b8d90008b8a1b5/IMSA.ics",
+        "https://www.raceday.watch/ical/imsa.ics",
+        "https://toomuchracing.com/calendar/imsa.ics",
     ],
     "GTWC": [
-        "https://ics.ecal.com/ecal-sub/65e0b960e5b8d90008b8a1b8/GT%20World%20Challenge%20America.ics",
+        "https://www.raceday.watch/ical/gt-world-challenge-america.ics",
+        "https://toomuchracing.com/calendar/gtwca.ics",
     ],
     "GTWCE": [
-        "https://ics.ecal.com/ecal-sub/65e0b98ee5b8d90008b8a1bb/GT%20World%20Challenge%20Europe.ics",
+        "https://www.raceday.watch/ical/gt-world-challenge-europe.ics",
+        "https://toomuchracing.com/calendar/gtwce.ics",
     ],
     "ELMS": [
-        "https://ics.ecal.com/ecal-sub/65e0b9b8e5b8d90008b8a1be/European%20Le%20Mans%20Series.ics",
+        "https://www.raceday.watch/ical/elms.ics",
+        "https://toomuchracing.com/calendar/elms.ics",
     ],
     "Supercars": [
-        "https://ics.ecal.com/ecal-sub/65e0b9e2e5b8d90008b8a1c1/Repco%20Supercars%20Championship.ics",
+        "https://www.raceday.watch/ical/supercars.ics",
+        "https://toomuchracing.com/calendar/supercars.ics",
     ],
 }
 
@@ -49,6 +50,7 @@ SESSION_LABELS = {
     "fp2": "Libres 2",
     "fp3": "Libres 3",
     "practice": "Entrenamientos Libres",
+    "warmup": "Warm Up",
     "qualifying": "Clasificación",
     "quali": "Clasificación",
     "hyperpole": "Hyperpole",
@@ -76,6 +78,7 @@ def to_utc_iso(dt_val) -> str | None:
         elif isinstance(dt_val, datetime):
             dt = dt_val
         else:
+            # Si el evento ICS es de día completo (sin hora), lo fijamos a las 14:00 UTC
             dt = datetime(dt_val.year, dt_val.month, dt_val.day, 14, 0, tzinfo=timezone.utc)
 
         if dt.tzinfo is None:
@@ -103,9 +106,17 @@ def translate_session_name(raw_name: str) -> str:
         return "Libres 2"
     if "practice 3" in name_low or "fp3" in name_low:
         return "Libres 3"
-    if "practice" in name_low:
+    if "practice" in name_low or "free" in name_low:
         return "Entrenamientos Libres"
-    if "race" in name_low or "main" in name_low:
+    if "warm" in name_low:
+        return "Warm Up"
+    if "race 1" in name_low:
+        return "Carrera 1"
+    if "race 2" in name_low:
+        return "Carrera 2"
+    if "race 3" in name_low:
+        return "Carrera 3"
+    if "race" in name_low or "main" in name_low or "endurance" in name_low:
         return "Carrera"
     return raw_name.strip()
 
@@ -194,7 +205,6 @@ def fetch_nascar(year: int) -> list:
             return []
 
         data = resp.json()
-        # series_1 corresponde a NASCAR Cup Series
         races = data.get("series_1", []) if isinstance(data, dict) else []
         for idx, r in enumerate(races):
             title = r.get("race_name") or f"NASCAR Ronda {idx + 1}"
@@ -236,12 +246,36 @@ def fetch_nascar(year: int) -> list:
         return []
 
 
+def parse_ics_summary(category: str, summary: str) -> tuple[str, str]:
+    """Extrae el nombre del Gran Premio y el tipo de sesión desde distintos formatos de SUMMARY."""
+    # Elimina prefijos como "IMSA:", "GTWCE -", "Repco Supercars:", etc.
+    clean = re.sub(
+        r"^(IMSA|GTWC[AE]?|GT World Challenge(?: Europe| America)?|ELMS|European Le Mans Series|(?:Repco )?Supercars(?: Championship)?)\s*[:\-–]\s*",
+        "",
+        summary,
+        flags=re.IGNORECASE,
+    ).strip()
+
+    # Caso 1: "Monza (Race 1)" o "Daytona [Qualifying]"
+    paren_match = re.match(r"^(.*?)\s*[\(\[]([^\)\]]+)[\)\]]$", clean)
+    if paren_match:
+        return paren_match.group(1).strip(), translate_session_name(paren_match.group(2).strip())
+
+    # Caso 2: "Monza - Race 1" o "Daytona – Qualifying"
+    if re.search(r"\s+[\-–]\s+", clean):
+        parts = re.split(r"\s+[\-–]\s+", clean, maxsplit=1)
+        return parts[0].strip(), translate_session_name(parts[1].strip())
+
+    return clean, "Carrera"
+
+
 def fetch_ics_category(category: str, urls: list[str], year: int) -> list:
-    """Intenta descargar el calendario .ics desde una lista de espejos oficiales."""
+    """Intenta descargar el calendario .ics desde una lista de espejos públicos."""
     for url in urls:
         try:
             resp = requests.get(url, headers=HEADERS, timeout=15)
             if resp.status_code != 200 or b"BEGIN:VCALENDAR" not in resp.content:
+                print(f"[DEBUG] {category}: Falló espejo {url} (HTTP {resp.status_code})")
                 continue
 
             cal = Calendar.from_ical(resp.content)
@@ -262,14 +296,7 @@ def fetch_ics_category(category: str, urls: list[str], year: int) -> list:
                 summary = str(component.get("summary", "Carrera")).strip()
                 location = str(component.get("location", "")).strip() or "Circuito oficial"
 
-                clean_summary = re.sub(rf"^{re.escape(category)}\s*[:\-]\s*", "", summary, flags=re.IGNORECASE)
-                if " - " in clean_summary:
-                    parts = clean_summary.rsplit(" - ", 1)
-                    event_title = parts[0].strip()
-                    session_label = translate_session_name(parts[1].strip())
-                else:
-                    event_title = clean_summary
-                    session_label = "Carrera"
+                event_title, session_label = parse_ics_summary(category, summary)
 
                 dt_obj = date_parser.parse(iso_dt)
                 year_week = f"{dt_obj.isocalendar().year}_w{dt_obj.isocalendar().week}"
@@ -295,9 +322,10 @@ def fetch_ics_category(category: str, urls: list[str], year: int) -> list:
                 ev["sessions"].sort(key=lambda x: x["startUtc"])
 
             if result:
-                print(f"[OK] {category} (.ics): {len(result)} eventos descargados.")
+                print(f"[OK] {category} (.ics): {len(result)} eventos descargados desde {url}")
                 return result
-        except Exception:
+        except Exception as e:
+            print(f"[DEBUG] {category}: Error en {url} -> {e}")
             continue
 
     print(f"[AVISO] {category}: Ningún feed .ics respondió con eventos de {year}.")
@@ -308,7 +336,7 @@ def main():
     current_year = NOW_UTC.year
     all_events = []
 
-    # 1. Monoplazas y MotoGP (sportstimes/f1)
+    # 1. Monoplazas, MotoGP y WEC (sportstimes/f1)
     for category, slug in SPORTSTIMES_SOURCES.items():
         all_events.extend(fetch_category_from_sportstimes(category, slug, current_year))
 
