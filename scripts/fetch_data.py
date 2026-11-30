@@ -13,6 +13,86 @@ HEADERS = {
     "Accept": "application/json",
 }
 
+CIRCUIT_NORMALIZER = {
+    "bahrain": "Circuito Internacional de Baréin (Sakhir)",
+    "sakhir": "Circuito Internacional de Baréin (Sakhir)",
+    "jeddah": "Circuito de la Corniche de Yeda",
+    "saudi": "Circuito de la Corniche de Yeda",
+    "melbourne": "Circuito de Albert Park (Melbourne)",
+    "albert park": "Circuito de Albert Park (Melbourne)",
+    "suzuka": "Circuito de Suzuka",
+    "shanghai": "Circuito Internacional de Shanghái",
+    "miami": "Autódromo Internacional de Miami",
+    "imola": "Autodromo Enzo e Dino Ferrari (Imola)",
+    "monaco": "Circuito de Mónaco (Montecarlo)",
+    "monte carlo": "Circuito de Mónaco (Montecarlo)",
+    "montreal": "Circuito Gilles Villeneuve (Montreal)",
+    "gilles villeneuve": "Circuito Gilles Villeneuve (Montreal)",
+    "barcelona": "Circuit de Barcelona-Catalunya",
+    "catalunya": "Circuit de Barcelona-Catalunya",
+    "spielberg": "Red Bull Ring (Spielberg)",
+    "red bull ring": "Red Bull Ring (Spielberg)",
+    "silverstone": "Circuito de Silverstone",
+    "hungaroring": "Hungaroring (Budapest)",
+    "budapest": "Hungaroring (Budapest)",
+    "spa": "Circuito de Spa-Francorchamps",
+    "zandvoort": "Circuito de Zandvoort",
+    "monza": "Autodromo Nazionale di Monza",
+    "baku": "Circuito Callejero de Bakú",
+    "singapore": "Circuito Urbano Marina Bay (Singapur)",
+    "marina bay": "Circuito Urbano Marina Bay (Singapur)",
+    "austin": "Circuito de las Américas (Austin)",
+    "americas": "Circuito de las Américas (Austin)",
+    "mexico": "Autódromo Hermanos Rodríguez (México)",
+    "interlagos": "Autódromo José Carlos Pace (Interlagos)",
+    "sao paulo": "Autódromo José Carlos Pace (Interlagos)",
+    "las vegas": "Circuito Callejero de Las Vegas",
+    "lusail": "Circuito Internacional de Lusail",
+    "qatar": "Circuito Internacional de Lusail",
+    "yas marina": "Circuito Yas Marina (Abu Dabi)",
+    "abu dhabi": "Circuito Yas Marina (Abu Dabi)",
+    "madrid": "Circuito de Madring (Madrid)",
+    "portimao": "Autódromo Internacional do Algarve (Portimão)",
+    "mugello": "Autódromo Internacional del Mugello",
+    "jerez": "Circuito de Jerez-Ángel Nieto",
+    "le mans": "Circuito de Bugatti (Le Mans)",
+    "assen": "TT Circuit Assen",
+    "sachsenring": "Sachsenring",
+    "misano": "Misano World Circuit Marco Simoncelli",
+    "aragon": "MotorLand Aragón",
+    "phillip island": "Circuito de Phillip Island",
+    "sepang": "Circuito Internacional de Sepang",
+    "buriram": "Circuito Internacional de Chang (Buriram)",
+    "valencia": "Circuito Ricardo Tormo (Valencia)",
+    "indianapolis": "Indianapolis Motor Speedway",
+    "long beach": "Circuito Callejero de Long Beach",
+    "laguna seca": "WeatherTech Raceway Laguna Seca",
+    "road america": "Road America",
+    "mid-ohio": "Mid-Ohio Sports Car Course",
+    "toronto": "Exhibition Place (Toronto)",
+    "st. petersburg": "Circuito Callejero de San Petersburgo",
+    "barber": "Barber Motorsports Park",
+    "detroit": "Circuito Callejero de Detroit",
+    "portland": "Portland International Raceway",
+    "milwaukee": "Milwaukee Mile",
+    "nashville": "Nashville Superspeedway",
+    "diriyah": "Circuito Callejero de Diriyah",
+    "tokyo": "Circuito Urbano de Tokio",
+    "berlin": "Circuito del Aeropuerto de Tempelhof (Berlín)",
+    "london": "Circuito ExCeL de Londres",
+    "jarama": "Circuito del Jarama (Madrid)",
+}
+
+
+def normalize_circuit_name(title: str, circuit: str, location: str) -> str:
+    combined = f"{title} {circuit} {location}".lower()
+    for key, official_name in CIRCUIT_NORMALIZER.items():
+        if key in combined:
+            return official_name
+    if location and location.lower() not in circuit.lower():
+        return f"{circuit} ({location})"
+    return circuit
+
 SPORTSTIMES_SOURCES = {
     "F1": "f1",
     "F2": "f2",
@@ -419,11 +499,7 @@ def fetch_category_from_sportstimes(category: str, slug: str, year: int) -> list
             circuit_name = (r.get("circuit") or r.get("location") or "Circuito oficial").strip()
             location_name = (r.get("location") or "").strip()
 
-            full_circuit = (
-                f"{circuit_name} ({location_name})"
-                if location_name and location_name.lower() not in circuit_name.lower()
-                else circuit_name
-            )
+            full_circuit = normalize_circuit_name(title, circuit_name, location_name)
 
             raw_sessions = r.get("sessions", {})
             sessions = []

@@ -1,11 +1,11 @@
 {
-  "updatedAt": "2026-11-30T15:25:57.137649+00:00",
+  "updatedAt": "2026-11-30T15:41:26.770554+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
       "category": "Formula E",
       "title": "Sao Paulo ePrix",
-      "circuit": "Sao Paulo",
+      "circuit": "Autódromo José Carlos Pace (Interlagos)",
       "sessions": [
         {
           "id": "fe_2026_0_practice2",
@@ -28,7 +28,7 @@
       "id": "fe_2026_1_mexico_city_eprix",
       "category": "Formula E",
       "title": "Mexico City ePrix",
-      "circuit": "Mexico City",
+      "circuit": "Autódromo Hermanos Rodríguez (México)",
       "sessions": [
         {
           "id": "fe_2026_1_practice1",
@@ -69,7 +69,7 @@
       "id": "fe_2026_2_miami_eprix",
       "category": "Formula E",
       "title": "Miami ePrix",
-      "circuit": "Miami IA",
+      "circuit": "Autódromo Internacional de Miami",
       "sessions": [
         {
           "id": "fe_2026_2_practice1",
@@ -110,7 +110,7 @@
       "id": "fe_2026_3_jeddah_eprix",
       "category": "Formula E",
       "title": "Jeddah ePrix",
-      "circuit": "Jeddah",
+      "circuit": "Circuito de la Corniche de Yeda",
       "sessions": [
         {
           "id": "fe_2026_3_practice1",
@@ -164,7 +164,7 @@
       "id": "fe_2026_4_jeddah_eprix",
       "category": "Formula E",
       "title": "Jeddah ePrix",
-      "circuit": "Jeddah",
+      "circuit": "Circuito de la Corniche de Yeda",
       "sessions": [
         {
           "id": "fe_2026_4_practice3",
@@ -261,7 +261,7 @@
       "id": "indycar_2026_0_firestone_grand_prix_of_st_petersburg",
       "category": "IndyCar",
       "title": "Firestone Grand Prix of St. Petersburg",
-      "circuit": "Circuito oficial",
+      "circuit": "Circuito Callejero de San Petersburgo",
       "sessions": [
         {
           "id": "indycar_2026_0_practice1",
@@ -307,7 +307,7 @@
       "id": "f3_2026_0_australian",
       "category": "F3",
       "title": "Australian",
-      "circuit": "Melbourne",
+      "circuit": "Circuito de Albert Park (Melbourne)",
       "sessions": [
         {
           "id": "f3_2026_0_practice",
@@ -335,7 +335,7 @@
       "id": "f2_2026_0_australian",
       "category": "F2",
       "title": "Australian",
-      "circuit": "Melbourne",
+      "circuit": "Circuito de Albert Park (Melbourne)",
       "sessions": [
         {
           "id": "f2_2026_0_practice",
@@ -363,7 +363,7 @@
       "id": "f1_2026_0_australian",
       "category": "F1",
       "title": "Australian",
-      "circuit": "Melbourne",
+      "circuit": "Circuito de Albert Park (Melbourne)",
       "sessions": [
         {
           "id": "f1_2026_0_fp1",
@@ -442,7 +442,7 @@
       "id": "f1_2026_1_chinese",
       "category": "F1",
       "title": "Chinese",
-      "circuit": "Shanghai",
+      "circuit": "Circuito Internacional de Shanghái",
       "sessions": [
         {
           "id": "f1_2026_1_fp1",
@@ -569,7 +569,7 @@
       "id": "fe_2026_5_madrid_eprix",
       "category": "Formula E",
       "title": "Madrid ePrix",
-      "circuit": "Jarama",
+      "circuit": "Circuito de Madring (Madrid)",
       "sessions": [
         {
           "id": "fe_2026_5_practice1",
@@ -623,7 +623,7 @@
       "id": "f1_2026_2_japanese",
       "category": "F1",
       "title": "Japanese",
-      "circuit": "Suzuka",
+      "circuit": "Circuito de Suzuka",
       "sessions": [
         {
           "id": "f1_2026_2_fp1",
@@ -679,7 +679,7 @@
       "id": "motogp_2026_2_americas",
       "category": "MotoGP",
       "title": "Americas",
-      "circuit": "United States",
+      "circuit": "Circuito de las Américas (Austin)",
       "sessions": [
         {
           "id": "motogp_2026_2_fp1",
@@ -830,7 +830,7 @@
       "id": "indycar_2026_4_acura_grand_prix_of_long_beach",
       "category": "IndyCar",
       "title": "Acura Grand Prix of Long Beach",
-      "circuit": "Circuito oficial",
+      "circuit": "Circuito Callejero de Long Beach",
       "sessions": [
         {
           "id": "indycar_2026_4_practice1",
@@ -894,7 +894,7 @@
       "id": "motogp_2026_3_espa_a",
       "category": "MotoGP",
       "title": "España",
-      "circuit": "Spain",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "motogp_2026_3_fp1",
@@ -955,7 +955,7 @@
       "id": "f2_2026_1_usa",
       "category": "F2",
       "title": "USA",
-      "circuit": "Miami",
+      "circuit": "Autódromo Internacional de Miami",
       "sessions": [
         {
           "id": "f2_2026_1_practice",
@@ -983,7 +983,7 @@
       "id": "fe_2026_6_berlin_eprix",
       "category": "Formula E",
       "title": "Berlin ePrix",
-      "circuit": "Berlin",
+      "circuit": "Circuito del Aeropuerto de Tempelhof (Berlín)",
       "sessions": [
         {
           "id": "fe_2026_6_practice1",
@@ -1011,7 +1011,7 @@
       "id": "f1_2026_3_miami",
       "category": "F1",
       "title": "Miami",
-      "circuit": "Miami",
+      "circuit": "Autódromo Internacional de Miami",
       "sessions": [
         {
           "id": "f1_2026_3_fp1",
@@ -1044,7 +1044,7 @@
       "id": "fe_2026_7_berlin_eprix",
       "category": "Formula E",
       "title": "Berlin ePrix",
-      "circuit": "Berlin",
+      "circuit": "Circuito del Aeropuerto de Tempelhof (Berlín)",
       "sessions": [
         {
           "id": "fe_2026_7_practice3",
@@ -1187,7 +1187,7 @@
       "id": "indycar_2026_6_110th_running_of_the_indianapolis_500",
       "category": "IndyCar",
       "title": "110th Running of the Indianapolis 500",
-      "circuit": "Circuito oficial",
+      "circuit": "Indianapolis Motor Speedway",
       "sessions": [
         {
           "id": "indycar_2026_6_practice1",
@@ -1240,7 +1240,7 @@
       "id": "motogp_2026_5_catalunya",
       "category": "MotoGP",
       "title": "Catalunya",
-      "circuit": "Spain",
+      "circuit": "Circuit de Barcelona-Catalunya",
       "sessions": [
         {
           "id": "motogp_2026_5_fp1",
@@ -1288,7 +1288,7 @@
       "id": "fe_2026_8_monaco_eprix",
       "category": "Formula E",
       "title": "Monaco ePrix",
-      "circuit": "Monte Carlo",
+      "circuit": "Circuito de Mónaco (Montecarlo)",
       "sessions": [
         {
           "id": "fe_2026_8_practice1",
@@ -1316,7 +1316,7 @@
       "id": "fe_2026_9_monaco_eprix",
       "category": "Formula E",
       "title": "Monaco ePrix",
-      "circuit": "Monte Carlo",
+      "circuit": "Circuito de Mónaco (Montecarlo)",
       "sessions": [
         {
           "id": "fe_2026_9_practice3",
@@ -1380,7 +1380,7 @@
       "id": "f1_2026_4_canadian",
       "category": "F1",
       "title": "Canadian",
-      "circuit": "Montreal",
+      "circuit": "Circuito Gilles Villeneuve (Montreal)",
       "sessions": [
         {
           "id": "f1_2026_4_fp1",
@@ -1474,7 +1474,7 @@
       "id": "indycar_2026_7_chevrolet_detroit_grand_prix",
       "category": "IndyCar",
       "title": "Chevrolet Detroit Grand Prix",
-      "circuit": "Circuito oficial",
+      "circuit": "Circuito Callejero de Detroit",
       "sessions": [
         {
           "id": "indycar_2026_7_practice1",
@@ -1533,7 +1533,7 @@
       "id": "f3_2026_1_monaco",
       "category": "F3",
       "title": "Monaco",
-      "circuit": "Monte Carlo",
+      "circuit": "Circuito de Mónaco (Montecarlo)",
       "sessions": [
         {
           "id": "f3_2026_1_practice",
@@ -1561,7 +1561,7 @@
       "id": "f2_2026_3_monaco",
       "category": "F2",
       "title": "Monaco",
-      "circuit": "Monte Carlo",
+      "circuit": "Circuito de Mónaco (Montecarlo)",
       "sessions": [
         {
           "id": "f2_2026_3_practice",
@@ -1637,7 +1637,7 @@
       "id": "f1_2026_5_monaco",
       "category": "F1",
       "title": "Monaco",
-      "circuit": "Monte Carlo",
+      "circuit": "Circuito de Mónaco (Montecarlo)",
       "sessions": [
         {
           "id": "f1_2026_5_fp1",
@@ -1734,7 +1734,7 @@
       "id": "f3_2026_2_spanish",
       "category": "F3",
       "title": "Spanish",
-      "circuit": "Catalunya",
+      "circuit": "Circuit de Barcelona-Catalunya",
       "sessions": [
         {
           "id": "f3_2026_2_practice",
@@ -1762,7 +1762,7 @@
       "id": "f2_2026_4_spanish",
       "category": "F2",
       "title": "Spanish",
-      "circuit": "Barcelona",
+      "circuit": "Circuit de Barcelona-Catalunya",
       "sessions": [
         {
           "id": "f2_2026_4_practice",
@@ -1790,7 +1790,7 @@
       "id": "f1_2026_6_barcelona_catalunya",
       "category": "F1",
       "title": "Barcelona-Catalunya",
-      "circuit": "Barcelona",
+      "circuit": "Circuit de Barcelona-Catalunya",
       "sessions": [
         {
           "id": "f1_2026_6_fp1",
@@ -1912,7 +1912,7 @@
       "id": "indycar_2026_9_xpel_grand_prix_at_road_america",
       "category": "IndyCar",
       "title": "XPEL Grand Prix at Road America",
-      "circuit": "Circuito oficial",
+      "circuit": "Road America",
       "sessions": [
         {
           "id": "indycar_2026_9_practice1",
@@ -1958,7 +1958,7 @@
       "id": "f3_2026_3_austrian",
       "category": "F3",
       "title": "Austrian",
-      "circuit": "Spielberg",
+      "circuit": "Red Bull Ring (Spielberg)",
       "sessions": [
         {
           "id": "f3_2026_3_practice",
@@ -2034,7 +2034,7 @@
       "id": "f2_2026_5_austrian",
       "category": "F2",
       "title": "Austrian",
-      "circuit": "Spielberg",
+      "circuit": "Red Bull Ring (Spielberg)",
       "sessions": [
         {
           "id": "f2_2026_5_practice",
@@ -2062,7 +2062,7 @@
       "id": "f1_2026_7_austrian",
       "category": "F1",
       "title": "Austrian",
-      "circuit": "Spielberg",
+      "circuit": "Red Bull Ring (Spielberg)",
       "sessions": [
         {
           "id": "f1_2026_7_fp1",
@@ -2134,7 +2134,7 @@
       "id": "f3_2026_4_british",
       "category": "F3",
       "title": "British",
-      "circuit": "Silverstone",
+      "circuit": "Circuito de Silverstone",
       "sessions": [
         {
           "id": "f3_2026_4_practice",
@@ -2162,7 +2162,7 @@
       "id": "fe_2026_11_shanghai_eprix",
       "category": "Formula E",
       "title": "Shanghai ePrix",
-      "circuit": "Shanghai",
+      "circuit": "Circuito Internacional de Shanghái",
       "sessions": [
         {
           "id": "fe_2026_11_practice1",
@@ -2190,7 +2190,7 @@
       "id": "f2_2026_6_british",
       "category": "F2",
       "title": "British",
-      "circuit": "Silverstone",
+      "circuit": "Circuito de Silverstone",
       "sessions": [
         {
           "id": "f2_2026_6_practice",
@@ -2218,7 +2218,7 @@
       "id": "f1_2026_8_british",
       "category": "F1",
       "title": "British",
-      "circuit": "Silverstone",
+      "circuit": "Circuito de Silverstone",
       "sessions": [
         {
           "id": "f1_2026_8_fp1",
@@ -2251,7 +2251,7 @@
       "id": "indycar_2026_10_honda_indy_200_at_mid_ohio",
       "category": "IndyCar",
       "title": "Honda Indy 200 at Mid-Ohio",
-      "circuit": "Circuito oficial",
+      "circuit": "Mid-Ohio Sports Car Course",
       "sessions": [
         {
           "id": "indycar_2026_10_practice1",
@@ -2284,7 +2284,7 @@
       "id": "fe_2026_12_shanghai_eprix",
       "category": "Formula E",
       "title": "Shanghai ePrix",
-      "circuit": "Shanghai",
+      "circuit": "Circuito Internacional de Shanghái",
       "sessions": [
         {
           "id": "fe_2026_12_practice3",
@@ -2399,7 +2399,7 @@
       "id": "f3_2026_5_belgian",
       "category": "F3",
       "title": "Belgian",
-      "circuit": "Spa-Francorchamps",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "f3_2026_5_practice",
@@ -2427,7 +2427,7 @@
       "id": "f2_2026_7_belgian",
       "category": "F2",
       "title": "Belgian",
-      "circuit": "Spa-Francorchamps",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "f2_2026_7_practice",
@@ -2455,7 +2455,7 @@
       "id": "f1_2026_9_belgian",
       "category": "F1",
       "title": "Belgian",
-      "circuit": "Spa-Francorchamps",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "f1_2026_9_fp1",
@@ -2534,7 +2534,7 @@
       "id": "f3_2026_6_hungarian",
       "category": "F3",
       "title": "Hungarian",
-      "circuit": "Budapest",
+      "circuit": "Hungaroring (Budapest)",
       "sessions": [
         {
           "id": "f3_2026_6_practice",
@@ -2562,7 +2562,7 @@
       "id": "f2_2026_8_hungarian",
       "category": "F2",
       "title": "Hungarian",
-      "circuit": "Budapest",
+      "circuit": "Hungaroring (Budapest)",
       "sessions": [
         {
           "id": "f2_2026_8_practice",
@@ -2590,7 +2590,7 @@
       "id": "fe_2026_13_tokyo_eprix",
       "category": "Formula E",
       "title": "Tokyo ePrix",
-      "circuit": "Tokyo",
+      "circuit": "Circuito Urbano de Tokio",
       "sessions": [
         {
           "id": "fe_2026_13_practice1",
@@ -2618,7 +2618,7 @@
       "id": "f1_2026_10_hungarian",
       "category": "F1",
       "title": "Hungarian",
-      "circuit": "Budapest",
+      "circuit": "Hungaroring (Budapest)",
       "sessions": [
         {
           "id": "f1_2026_10_fp1",
@@ -2651,7 +2651,7 @@
       "id": "fe_2026_14_tokyo_eprix",
       "category": "Formula E",
       "title": "Tokyo ePrix",
-      "circuit": "Tokyo",
+      "circuit": "Circuito Urbano de Tokio",
       "sessions": [
         {
           "id": "fe_2026_14_qualifying",
@@ -2730,7 +2730,7 @@
       "id": "indycar_2026_12_onlybulls_grand_prix_of_portland",
       "category": "IndyCar",
       "title": "OnlyBulls Grand Prix of Portland",
-      "circuit": "Circuito oficial",
+      "circuit": "Portland International Raceway",
       "sessions": [
         {
           "id": "indycar_2026_12_practice1",
@@ -2776,7 +2776,7 @@
       "id": "fe_2026_15_london_eprix",
       "category": "Formula E",
       "title": "London ePrix",
-      "circuit": "London",
+      "circuit": "Circuito ExCeL de Londres",
       "sessions": [
         {
           "id": "fe_2026_15_practice1",
@@ -2850,7 +2850,7 @@
       "id": "fe_2026_16_london_eprix",
       "category": "Formula E",
       "title": "London ePrix",
-      "circuit": "London",
+      "circuit": "Circuito ExCeL de Londres",
       "sessions": [
         {
           "id": "fe_2026_16_practice3",
@@ -2873,7 +2873,7 @@
       "id": "f1_2026_11_dutch",
       "category": "F1",
       "title": "Dutch",
-      "circuit": "Zandvoort",
+      "circuit": "Circuito de Zandvoort",
       "sessions": [
         {
           "id": "f1_2026_11_fp1",
@@ -2952,7 +2952,7 @@
       "id": "motogp_2026_12_spain",
       "category": "MotoGP",
       "title": "Spain",
-      "circuit": "Spain",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "motogp_2026_12_fp1",
@@ -3023,7 +3023,7 @@
       "id": "indycar_2026_16_snap_on_milwaukee_mile_250",
       "category": "IndyCar",
       "title": "Snap-on Milwaukee Mile 250",
-      "circuit": "Circuito oficial",
+      "circuit": "Milwaukee Mile",
       "sessions": [
         {
           "id": "indycar_2026_16_qualifying",
@@ -3059,7 +3059,7 @@
       "id": "f3_2026_7_italian",
       "category": "F3",
       "title": "Italian",
-      "circuit": "Monza",
+      "circuit": "Autodromo Nazionale di Monza",
       "sessions": [
         {
           "id": "f3_2026_7_practice",
@@ -3087,7 +3087,7 @@
       "id": "f2_2026_9_italian",
       "category": "F2",
       "title": "Italian",
-      "circuit": "Monza",
+      "circuit": "Autodromo Nazionale di Monza",
       "sessions": [
         {
           "id": "f2_2026_9_practice",
@@ -3115,7 +3115,7 @@
       "id": "f1_2026_12_italian",
       "category": "F1",
       "title": "Italian",
-      "circuit": "Monza",
+      "circuit": "Autodromo Nazionale di Monza",
       "sessions": [
         {
           "id": "f1_2026_12_fp1",
@@ -3212,7 +3212,7 @@
       "id": "f3_2026_8_spanish",
       "category": "F3",
       "title": "Spanish",
-      "circuit": "Madrid",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "f3_2026_8_practice",
@@ -3288,7 +3288,7 @@
       "id": "f2_2026_10_spanish",
       "category": "F2",
       "title": "Spanish",
-      "circuit": "Madrid",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "f2_2026_10_practice",
@@ -3316,7 +3316,7 @@
       "id": "f1_2026_13_spanish",
       "category": "F1",
       "title": "Spanish",
-      "circuit": "Madrid",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "f1_2026_13_fp1",
@@ -3423,7 +3423,7 @@
       "id": "f2_2026_11_azerbaijan",
       "category": "F2",
       "title": "Azerbaijan",
-      "circuit": "Baku",
+      "circuit": "Circuito Callejero de Bakú",
       "sessions": [
         {
           "id": "f2_2026_11_practice",
@@ -3451,7 +3451,7 @@
       "id": "f1_2026_14_azerbaijan",
       "category": "F1",
       "title": "Azerbaijan",
-      "circuit": "Baku",
+      "circuit": "Circuito Callejero de Bakú",
       "sessions": [
         {
           "id": "f1_2026_14_fp1",
@@ -3563,7 +3563,7 @@
       "id": "f1_2026_15_bahrain_grand_prix_malaysia",
       "category": "F1",
       "title": "Bahrain Grand Prix (Malaysia)",
-      "circuit": "Sepang",
+      "circuit": "Circuito Internacional de Baréin (Sakhir)",
       "sessions": [
         {
           "id": "f1_2026_15_fp1",
@@ -3683,7 +3683,7 @@
       "id": "f1_2026_16_singapore",
       "category": "F1",
       "title": "Singapore",
-      "circuit": "Singapore",
+      "circuit": "Circuito Urbano Marina Bay (Singapur)",
       "sessions": [
         {
           "id": "f1_2026_16_fp1",
@@ -3834,7 +3834,7 @@
       "id": "f1_2026_17_united_states",
       "category": "F1",
       "title": "United States",
-      "circuit": "Austin",
+      "circuit": "Circuito de las Américas (Austin)",
       "sessions": [
         {
           "id": "f1_2026_17_fp1",
@@ -3928,7 +3928,7 @@
       "id": "f1_2026_18_mexican",
       "category": "F1",
       "title": "Mexican",
-      "circuit": "Mexico City",
+      "circuit": "Autódromo Hermanos Rodríguez (México)",
       "sessions": [
         {
           "id": "f1_2026_18_fp1",
@@ -3974,7 +3974,7 @@
       "id": "motogp_2026_19_qatar",
       "category": "MotoGP",
       "title": "Qatar",
-      "circuit": "Qatar",
+      "circuit": "Circuito Internacional de Lusail",
       "sessions": [
         {
           "id": "motogp_2026_19_fp1",
@@ -4040,7 +4040,7 @@
       "id": "f1_2026_19_brazilian",
       "category": "F1",
       "title": "Brazilian",
-      "circuit": "Sao Paulo",
+      "circuit": "Autódromo José Carlos Pace (Interlagos)",
       "sessions": [
         {
           "id": "f1_2026_19_fp1",
@@ -4086,7 +4086,7 @@
       "id": "f1_2026_20_las_vegas",
       "category": "F1",
       "title": "Las Vegas",
-      "circuit": "Las Vegas",
+      "circuit": "Circuito Callejero de Las Vegas",
       "sessions": [
         {
           "id": "f1_2026_20_fp1",
@@ -4167,7 +4167,7 @@
       "id": "f2_2026_12_qatar",
       "category": "F2",
       "title": "Qatar",
-      "circuit": "Doha",
+      "circuit": "Circuito Internacional de Lusail",
       "sessions": [
         {
           "id": "f2_2026_12_practice",
@@ -4195,7 +4195,7 @@
       "id": "motogp_2026_21_valencia",
       "category": "MotoGP",
       "title": "Valencia",
-      "circuit": "Spain",
+      "circuit": "Circuito de Spa-Francorchamps",
       "sessions": [
         {
           "id": "motogp_2026_21_fp1",
@@ -4243,7 +4243,7 @@
       "id": "f1_2026_21_qatar",
       "category": "F1",
       "title": "Qatar",
-      "circuit": "Doha",
+      "circuit": "Circuito Internacional de Lusail",
       "sessions": [
         {
           "id": "f1_2026_21_fp1",
@@ -4294,7 +4294,7 @@
       "id": "f2_2026_13_abu_dhabi",
       "category": "F2",
       "title": "Abu Dhabi",
-      "circuit": "Yas Marina",
+      "circuit": "Circuito Yas Marina (Abu Dabi)",
       "sessions": [
         {
           "id": "f2_2026_13_practice",
@@ -4322,7 +4322,7 @@
       "id": "f1_2026_22_abu_dhabi",
       "category": "F1",
       "title": "Abu Dhabi",
-      "circuit": "Yas Marina",
+      "circuit": "Circuito Yas Marina (Abu Dabi)",
       "sessions": [
         {
           "id": "f1_2026_22_fp1",
