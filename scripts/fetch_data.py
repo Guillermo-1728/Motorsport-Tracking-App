@@ -13,6 +13,22 @@ HEADERS = {
     "Accept": "application/json",
 }
 
+CATEGORY_CIRCUIT_OVERRIDES = {
+    ("Formula E", "madrid"): "Circuito del Jarama (Madrid)",
+    ("F1", "madrid"): "Circuito de Madring (Madrid)",
+    ("F2", "madrid"): "Circuito de Madring (Madrid)",
+    ("F3", "madrid"): "Circuito de Madring (Madrid)",
+    ("MotoGP", "le mans"): "Circuito de Bugatti (Le Mans)",
+    ("WEC", "le mans"): "Circuit de la Sarthe (Le Mans)",
+    ("Formula E", "monaco"): "Circuito de Mónaco (Montecarlo)",
+    ("Formula E", "misano"): "Misano World Circuit Marco Simoncelli",
+    ("Formula E", "portland"): "Portland International Raceway",
+    ("Formula E", "shanghai"): "Circuito Internacional de Shanghái",
+    ("Formula E", "sao paulo"): "Circuito Urbano de São Paulo (Anhembi)",
+    ("Formula E", "mexico"): "Autódromo Hermanos Rodríguez (México)",
+    ("Formula E", "miami"): "Miami International Autodrome (Miami)",
+}
+
 CIRCUIT_NORMALIZER = {
     "bahrain": "Circuito Internacional de Baréin (Sakhir)",
     "sakhir": "Circuito Internacional de Baréin (Sakhir)",
@@ -22,7 +38,7 @@ CIRCUIT_NORMALIZER = {
     "albert park": "Circuito de Albert Park (Melbourne)",
     "suzuka": "Circuito de Suzuka",
     "shanghai": "Circuito Internacional de Shanghái",
-    "miami": "Autódromo Internacional de Miami",
+    "miami": "Miami International Autodrome (Miami)",
     "imola": "Autodromo Enzo e Dino Ferrari (Imola)",
     "monaco": "Circuito de Mónaco (Montecarlo)",
     "monte carlo": "Circuito de Mónaco (Montecarlo)",
@@ -52,6 +68,7 @@ CIRCUIT_NORMALIZER = {
     "yas marina": "Circuito Yas Marina (Abu Dabi)",
     "abu dhabi": "Circuito Yas Marina (Abu Dabi)",
     "madrid": "Circuito de Madring (Madrid)",
+    "jarama": "Circuito del Jarama (Madrid)",
     "portimao": "Autódromo Internacional do Algarve (Portimão)",
     "mugello": "Autódromo Internacional del Mugello",
     "jerez": "Circuito de Jerez-Ángel Nieto",
@@ -80,18 +97,26 @@ CIRCUIT_NORMALIZER = {
     "tokyo": "Circuito Urbano de Tokio",
     "berlin": "Circuito del Aeropuerto de Tempelhof (Berlín)",
     "london": "Circuito ExCeL de Londres",
-    "jarama": "Circuito del Jarama (Madrid)",
 }
 
 
-def normalize_circuit_name(title: str, circuit: str, location: str) -> str:
+def normalize_circuit_name(category: str, title: str, circuit: str, location: str) -> str:
     combined = f"{title} {circuit} {location}".lower()
+
+    # 1. Comprobar excepciones específicas por categoría (ej. Madrid en Formula E vs F1)
+    for (cat, key), official_name in CATEGORY_CIRCUIT_OVERRIDES.items():
+        if cat == category and key in combined:
+            return official_name
+
+    # 2. Comprobar diccionario general
     for key, official_name in CIRCUIT_NORMALIZER.items():
         if key in combined:
             return official_name
+
     if location and location.lower() not in circuit.lower():
         return f"{circuit} ({location})"
     return circuit
+
 
 SPORTSTIMES_SOURCES = {
     "F1": "f1",
@@ -499,7 +524,7 @@ def fetch_category_from_sportstimes(category: str, slug: str, year: int) -> list
             circuit_name = (r.get("circuit") or r.get("location") or "Circuito oficial").strip()
             location_name = (r.get("location") or "").strip()
 
-            full_circuit = normalize_circuit_name(title, circuit_name, location_name)
+            full_circuit = normalize_circuit_name(category, title, circuit_name, location_name)
 
             raw_sessions = r.get("sessions", {})
             sessions = []
