@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T13:53:36.915362+00:00",
+  "updatedAt": "2026-11-30T14:38:09.151677+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -4505,7 +4505,549 @@
         "points": 0.0
       }
     ],
-    "MotoGP": [],
-    "WEC": []
+    "MotoGP": [
+      {
+        "position": 1,
+        "driver": "Marc Marquez",
+        "team": "Ducati Lenovo Team",
+        "points": 459.0
+      },
+      {
+        "position": 2,
+        "driver": "Marco Bezzecchi",
+        "team": "Aprilia Racing",
+        "points": 419.0
+      },
+      {
+        "position": 3,
+        "driver": "Jorge Martin",
+        "team": "Aprilia Racing",
+        "points": 416.0
+      },
+      {
+        "position": 4,
+        "driver": "Pedro Acosta",
+        "team": "Red Bull KTM Factory Racing",
+        "points": 334.0
+      },
+      {
+        "position": 5,
+        "driver": "Ai Ogura",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "points": 325.0
+      },
+      {
+        "position": 6,
+        "driver": "Fabio Di Giannantonio",
+        "team": "Pertamina Enduro VR46 Racing Team",
+        "points": 310.0
+      },
+      {
+        "position": 7,
+        "driver": "Raul Fernandez",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "points": 308.0
+      },
+      {
+        "position": 8,
+        "driver": "Alex Marquez",
+        "team": "BK8 Gresini Racing MotoGP",
+        "points": 208.0
+      },
+      {
+        "position": 9,
+        "driver": "Francesco Bagnaia",
+        "team": "Ducati Lenovo Team",
+        "points": 173.0
+      },
+      {
+        "position": 10,
+        "driver": "Enea Bastianini",
+        "team": "Red Bull KTM Tech3",
+        "points": 167.0
+      },
+      {
+        "position": 11,
+        "driver": "Fermin Aldeguer",
+        "team": "BK8 Gresini Racing MotoGP",
+        "points": 148.0
+      },
+      {
+        "position": 12,
+        "driver": "Brad Binder",
+        "team": "Red Bull KTM Factory Racing",
+        "points": 129.0
+      },
+      {
+        "position": 13,
+        "driver": "Luca Marini",
+        "team": "Honda HRC Castrol",
+        "points": 125.0
+      },
+      {
+        "position": 14,
+        "driver": "Fabio Quartararo",
+        "team": "Monster Energy Yamaha MotoGP Team",
+        "points": 87.0
+      },
+      {
+        "position": 15,
+        "driver": "Diogo Moreira",
+        "team": "Pro Honda LCR",
+        "points": 82.0
+      },
+      {
+        "position": 16,
+        "driver": "Franco Morbidelli",
+        "team": "Pertamina Enduro VR46 Racing Team",
+        "points": 71.0
+      },
+      {
+        "position": 17,
+        "driver": "Johann Zarco",
+        "team": "Castrol Honda LCR",
+        "points": 66.0
+      },
+      {
+        "position": 18,
+        "driver": "Joan Mir",
+        "team": "Honda HRC Castrol",
+        "points": 39.0
+      },
+      {
+        "position": 19,
+        "driver": "Jack Miller",
+        "team": "Prima Pramac Yamaha MotoGP",
+        "points": 34.0
+      },
+      {
+        "position": 20,
+        "driver": "Alex Rins",
+        "team": "Monster Energy Yamaha MotoGP Team",
+        "points": 31.0
+      },
+      {
+        "position": 21,
+        "driver": "Iker Lecuona",
+        "team": "Ducati Lenovo Team",
+        "points": 25.0
+      },
+      {
+        "position": 22,
+        "driver": "Toprak Razgatlioglu",
+        "team": "Prima Pramac Yamaha MotoGP",
+        "points": 18.0
+      },
+      {
+        "position": 23,
+        "driver": "Maverick Viñales",
+        "team": "Red Bull KTM Tech3",
+        "points": 17.0
+      },
+      {
+        "position": 24,
+        "driver": "Pol Espargaro",
+        "team": "Red Bull KTM Tech3",
+        "points": 11.0
+      },
+      {
+        "position": 25,
+        "driver": "Augusto Fernandez",
+        "team": "Prima Pramac Yamaha MotoGP",
+        "points": 6.0
+      },
+      {
+        "position": 26,
+        "driver": "Somkiat Chantra",
+        "team": "Honda HRC Castrol",
+        "points": 3.0
+      },
+      {
+        "position": 27,
+        "driver": "Takaaki Nakagami",
+        "team": "Honda HRC Castrol",
+        "points": 3.0
+      },
+      {
+        "position": 28,
+        "driver": "Jake Dixon",
+        "team": "Honda HRC Castrol",
+        "points": 2.0
+      },
+      {
+        "position": 29,
+        "driver": "Cal Crutchlow",
+        "team": "Castrol Honda LCR",
+        "points": 0.0
+      },
+      {
+        "position": 30,
+        "driver": "Jonas Folger",
+        "team": "Red Bull KTM Tech3",
+        "points": 0.0
+      },
+      {
+        "position": 31,
+        "driver": "Lorenzo Savadori",
+        "team": "SuperFile Trackhouse MotoGP Team",
+        "points": 0.0
+      },
+      {
+        "position": 32,
+        "driver": "Michele Pirro",
+        "team": "BK8 Gresini Racing MotoGP",
+        "points": 0.0
+      },
+      {
+        "position": 33,
+        "driver": "Aleix Espargaro",
+        "team": "Honda HRC Castrol",
+        "points": 0.0
+      }
+    ],
+    "NASCAR": [
+      {
+        "position": 1,
+        "driver": "Kyle Larson",
+        "team": "-",
+        "points": 2501.0
+      },
+      {
+        "position": 2,
+        "driver": "Christopher Bell",
+        "team": "-",
+        "points": 2452.0
+      },
+      {
+        "position": 3,
+        "driver": "Denny Hamlin",
+        "team": "-",
+        "points": 2445.0
+      },
+      {
+        "position": 4,
+        "driver": "Ryan Blaney",
+        "team": "-",
+        "points": 2407.0
+      },
+      {
+        "position": 5,
+        "driver": "Tyler Reddick",
+        "team": "-",
+        "points": 2397.0
+      },
+      {
+        "position": 6,
+        "driver": "Chase Briscoe",
+        "team": "-",
+        "points": 2386.0
+      },
+      {
+        "position": 7,
+        "driver": "Joey Logano",
+        "team": "-",
+        "points": 2386.0
+      },
+      {
+        "position": 8,
+        "driver": "William Byron",
+        "team": "-",
+        "points": 2344.0
+      },
+      {
+        "position": 9,
+        "driver": "Ty Gibbs",
+        "team": "-",
+        "points": 2335.0
+      },
+      {
+        "position": 10,
+        "driver": "Austin Cindric",
+        "team": "-",
+        "points": 2306.0
+      },
+      {
+        "position": 11,
+        "driver": "Bubba Wallace",
+        "team": "-",
+        "points": 2293.0
+      },
+      {
+        "position": 12,
+        "driver": "Chase Elliott",
+        "team": "-",
+        "points": 2287.0
+      },
+      {
+        "position": 13,
+        "driver": "Daniel Suárez",
+        "team": "-",
+        "points": 2243.0
+      },
+      {
+        "position": 14,
+        "driver": "Carson Hocevar",
+        "team": "-",
+        "points": 2234.0
+      },
+      {
+        "position": 15,
+        "driver": "Ryan Preece",
+        "team": "-",
+        "points": 2226.0
+      },
+      {
+        "position": 16,
+        "driver": "Chris Buescher",
+        "team": "-",
+        "points": 2212.0
+      },
+      {
+        "position": 17,
+        "driver": "Shane Van Gisbergen",
+        "team": "-",
+        "points": 774.0
+      },
+      {
+        "position": 18,
+        "driver": "Ross Chastain",
+        "team": "-",
+        "points": 752.0
+      },
+      {
+        "position": 19,
+        "driver": "Brad Keselowski",
+        "team": "-",
+        "points": 723.0
+      },
+      {
+        "position": 20,
+        "driver": "Michael McDowell",
+        "team": "-",
+        "points": 691.0
+      },
+      {
+        "position": 21,
+        "driver": "Todd Gilliland",
+        "team": "-",
+        "points": 656.0
+      },
+      {
+        "position": 22,
+        "driver": "Josh Berry",
+        "team": "-",
+        "points": 651.0
+      },
+      {
+        "position": 23,
+        "driver": "Erik Jones",
+        "team": "-",
+        "points": 643.0
+      },
+      {
+        "position": 24,
+        "driver": "Austin Dillon",
+        "team": "-",
+        "points": 607.0
+      },
+      {
+        "position": 25,
+        "driver": "AJ Allmendinger",
+        "team": "-",
+        "points": 606.0
+      },
+      {
+        "position": 26,
+        "driver": "Alex Bowman",
+        "team": "-",
+        "points": 594.0
+      },
+      {
+        "position": 27,
+        "driver": "Zane Smith",
+        "team": "-",
+        "points": 584.0
+      },
+      {
+        "position": 28,
+        "driver": "Ricky Stenhouse Jr.",
+        "team": "-",
+        "points": 527.0
+      },
+      {
+        "position": 29,
+        "driver": "John H. Nemechek",
+        "team": "-",
+        "points": 517.0
+      },
+      {
+        "position": 30,
+        "driver": "Riley Herbst",
+        "team": "-",
+        "points": 495.0
+      },
+      {
+        "position": 31,
+        "driver": "Noah Gragson",
+        "team": "-",
+        "points": 486.0
+      },
+      {
+        "position": 32,
+        "driver": "Cole Custer",
+        "team": "-",
+        "points": 450.0
+      },
+      {
+        "position": 33,
+        "driver": "Connor Zilisch",
+        "team": "-",
+        "points": 410.0
+      },
+      {
+        "position": 34,
+        "driver": "Ty Dillon",
+        "team": "-",
+        "points": 395.0
+      },
+      {
+        "position": 35,
+        "driver": "Cody Ware",
+        "team": "-",
+        "points": 264.0
+      },
+      {
+        "position": 36,
+        "driver": "Kyle Busch",
+        "team": "-",
+        "points": 217.0
+      },
+      {
+        "position": 37,
+        "driver": "Casey Mears",
+        "team": "-",
+        "points": 15.0
+      },
+      {
+        "position": 38,
+        "driver": "Kevin Magnussen",
+        "team": "-",
+        "points": 11.0
+      },
+      {
+        "position": 39,
+        "driver": "Jimmie Johnson",
+        "team": "-",
+        "points": 9.0
+      },
+      {
+        "position": 40,
+        "driver": "Katherine Legge",
+        "team": "-",
+        "points": 8.0
+      },
+      {
+        "position": 41,
+        "driver": "BJ McLeod",
+        "team": "-",
+        "points": 8.0
+      },
+      {
+        "position": 42,
+        "driver": "Corey Heim",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 43,
+        "driver": "Harrison Burton",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 44,
+        "driver": "Austin Hill",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 45,
+        "driver": "J.J. Yeley",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 46,
+        "driver": "Joey Gase",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 47,
+        "driver": "Justin Haley",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 48,
+        "driver": "Justin Allgaier",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 49,
+        "driver": "Gray Gaulding",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 50,
+        "driver": "Daniel Dye",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 51,
+        "driver": "Jesse Love",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 52,
+        "driver": "Chad Finchum",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 53,
+        "driver": "Anthony Alfredo",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 54,
+        "driver": "Josh Bilicki",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 55,
+        "driver": "Timmy Hill",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 56,
+        "driver": "Corey LaJoie",
+        "team": "-",
+        "points": 0.0
+      },
+      {
+        "position": 57,
+        "driver": "Chandler Smith",
+        "team": "-",
+        "points": 0.0
+      }
+    ]
   }
 }

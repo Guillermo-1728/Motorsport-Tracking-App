@@ -92,6 +92,135 @@ def fetch_f1_standings() -> list:
     return standings
 
 
+def fetch_motogp_standings(year: int) -> list:
+    """Obtiene la clasificación de MotoGP desde la API pública de Pulselive."""
+    standings = []
+    try:
+        seasons_resp = requests.get(
+            "https://api.motogp.pulselive.com/motogp/v1/results/seasons",
+            headers=HEADERS,
+            timeout=15,
+        )
+        if seasons_resp.status_code != 200:
+            print(f"[AVISO] MotoGP seasons HTTP {seasons_resp.status_code}")
+            return []
+
+        seasons = seasons_resp.json()
+        season_obj = next((s for s in seasons if s.get("year") == year), None)
+        if not season_obj and seasons:
+            season_obj = next((s for s in seasons if s.get("current")), seasons[0])
+        if not season_obj:
+            return []
+
+        season_id = season_obj["id"]
+
+        cats_resp = requests.get(
+            f"https://api.motogp.pulselive.com/motogp/v1/results/categories?seasonUuid={season_id}",
+            headers=HEADERS,
+            timeout=15,
+        )
+        if cats_resp.status_code != 200:
+            return []
+
+        cats = cats_resp.json()
+        motogp_cat = next((c for c in cats if "motogp" in c.get("name", "").lower()), None)
+        if not motogp_cat:
+            return []
+
+        cat_id = motogp_cat["id"]
+
+        st_resp = requests.get(
+            f"https://api.motogp.pulselive.com/motogp/v1/results/standings?seasonUuid={season_id}&categoryUuid={cat_id}",
+            headers=HEADERS,
+            timeout=15,
+        )
+        if st_resp.status_code != 200:
+            print(f"[AVISO] Clasificación MotoGP HTTP {st_resp.status_code}")
+            return []
+
+        data = st_resp.json()
+        entries = data.get("classification", []) if isinstance(data, dict) else data
+        for idx, entry in enumerate(entries):
+            rider = entry.get("rider", {})
+            team = entry.get("team", {})
+            constructor = entry.get("constructor", {})
+            team_name = team.get("name") or constructor.get("name") or "-"
+
+            standings.append({
+                "position": int(entry.get("position") or (idx + 1)),
+                "driver": rider.get("full_name") or f"{rider.get('name', '')} {rider.get('surname', '')}".strip(),
+                "team": team_name,
+                "points": float(entry.get("points") or 0),
+            })
+
+        print(f"[OK] Clasificación MotoGP: {len(standings)} pilotos.")
+    except Exception as e:
+        print(f"[AVISO] Clasificación MotoGP omitida: {e}")
+    return standings
+
+
+def fetch_nascar_standings(year: int) -> list:
+    """Obtiene la clasificación de NASCAR Cup Series desde el feed de puntos oficial."""
+    standings = []
+    # 1. Intentar primero el feed directo de puntos de la temporada
+    direct_urls = [
+        f"https://cf.nascar.com/cacher/{year}/1/points-feed.json",
+        f"https://cf.nascar.com/live/feeds/series_1/points-feed.json",
+    ]
+
+    # 2. Además, buscamos el race_id de la última carrera disputada en race_list_basic.json
+    try:
+        r_list = requests.get(f"https://cf.nascar.com/cacher/{year}/race_list_basic.json", headers=HEADERS, timeout=15)
+        if r_list.status_code == 200:
+            races = r_list.json().get("series_1", [])
+            # Filtramos carreras ya terminadas (winner_driver_id > 0 o fecha pasada)
+            finished = [r for r in races if r.get("winner_driver_id") or r.get("race_id")]
+            if finished:
+                # Cogemos la última con ganador registrado, o la última de la lista
+                with_winner = [r for r in finished if r.get("winner_driver_id")]
+                last_race = with_winner[-1] if with_winner else finished[0]
+                race_id = last_race.get("race_id")
+                if race_id:
+                    direct_urls.insert(0, f"https://cf.nascar.com/cacher/{year}/1/{race_id}/points-feed.json")
+    except Exception:
+        pass
+
+    for url in direct_urls:
+        try:
+            resp = requests.get(url, headers=HEADERS, timeout=15)
+            if resp.status_code != 200 or not resp.text.strip():
+                continue
+
+            data = resp.json()
+            rows = data if isinstance(data, list) else (data.get("standings") or data.get("vehicles") or [])
+            if not rows:
+                continue
+
+            for idx, r in enumerate(rows):
+                driver_name = r.get("driver_name") or r.get("full_name") or "Piloto"
+                driver_name = re.sub(r"\s*\([A-Z]\)$", "", driver_name).strip()
+                team_name = r.get("team_name") or r.get("car_manufacturer") or "-"
+                car_num = r.get("car_number")
+                if car_num and team_name != "-":
+                    team_name = f"#{car_num} {team_name}"
+
+                standings.append({
+                    "position": int(r.get("points_position") or r.get("position") or (idx + 1)),
+                    "driver": driver_name,
+                    "team": team_name,
+                    "points": float(r.get("points") or r.get("driver_points") or 0),
+                })
+
+            standings.sort(key=lambda x: x["position"])
+            print(f"[OK] Clasificación NASCAR: {len(standings)} pilotos.")
+            return standings
+        except Exception:
+            continue
+
+    print("[AVISO] Clasificación NASCAR no disponible todavía.")
+    return []
+
+
 def fetch_category_from_sportstimes(category: str, slug: str, year: int) -> list:
     url = f"https://raw.githubusercontent.com/sportstimes/f1/main/_db/{slug}/{year}.json"
     try:
@@ -236,8 +365,8 @@ def main():
         "events": all_events,
         "standings": {
             "F1": fetch_f1_standings(),
-            "MotoGP": [],
-            "WEC": [],
+            "MotoGP": fetch_motogp_standings(current_year),
+            "NASCAR": fetch_nascar_standings(current_year),
         },
     }
 
