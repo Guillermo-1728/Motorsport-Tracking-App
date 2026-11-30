@@ -94,59 +94,91 @@ def fetch_f1_standings() -> list:
 from bs4 import BeautifulSoup
 
 def fetch_formula_e_standings(year: int) -> list:
-    """Obtiene la clasificación de pilotos de Formula E desde Wikipedia (tabla estándar)."""
+    """Obtiene la clasificación de pilotos de Formula E desde la tabla de estadísticas de Wikipedia ES."""
     standings = []
-    # La temporada de Formula E suele ser "(year-1)–(year)" (ej. 2025–26 Formula E World Championship)
     prev_year = year - 1
     short_year = str(year)[-2:]
-    url = f"https://en.wikipedia.org/wiki/{prev_year}%E2%80%93{short_year}_Formula_E_World_Championship"
+    urls = [
+        f"https://es.wikipedia.org/wiki/Campeonato_Mundial_{prev_year}-{short_year}_de_F%C3%B3rmula_E",
+        f"https://es.wikipedia.org/wiki/Campeonato_Mundial_{year}_de_F%C3%B3rmula_E",
+    ]
 
-    try:
-        resp = requests.get(url, headers={"User-Agent": "MotorsportTrackerBot/1.0"}, timeout=15)
-        if resp.status_code != 200:
-            # Fallback por si la temporada usa año natural
-            url = f"https://en.wikipedia.org/wiki/{year}_Formula_E_World_Championship"
+    for url in urls:
+        try:
             resp = requests.get(url, headers={"User-Agent": "MotorsportTrackerBot/1.0"}, timeout=15)
             if resp.status_code != 200:
-                print(f"[AVISO] Clasificación Formula E HTTP {resp.status_code}")
-                return []
+                continue
 
-        soup = BeautifulSoup(resp.text, "html.parser")
-        # Buscamos la tabla de clasificación de pilotos (contiene columnas Pos, Driver y Points/Pts)
-        for table in soup.find_all("table", class_="wikitable"):
-            headers = [th.get_text(strip=True).lower() for th in table.find_all("th")]
-            if "driver" in headers and ("pts" in headers or "points" in headers):
-                pts_idx = headers.index("pts") if "pts" in headers else headers.index("points")
-                driver_idx = headers.index("driver")
+            soup = BeautifulSoup(resp.text, "html.parser")
+            target_table = None
 
-                for row in table.find_all("tr")[1:]:
-                    cols = [td.get_text(strip=True) for td in row.find_all(["td", "th"])]
-                    if len(cols) <= max(pts_idx, driver_idx):
-                        continue
+            # Buscamos específicamente la sección "Estadísticas del Campeonato de Pilotos"
+            for heading in soup.find_all(["h2", "h3", "h4"]):
+                title_text = heading.get_text(" ", strip=True).lower()
+                if "estadísticas del campeonato de pilotos" in title_text:
+                    tbl = heading.find_next("table", class_="wikitable")
+                    if tbl:
+                        target_table = tbl
+                        break
 
-                    pos_str = re.sub(r"[^0-9]", "", cols[0])
-                    if not pos_str:
-                        continue
+            # Fallback por si cambia ligeramente el título de la sección
+            if not target_table:
+                for tbl in soup.find_all("table", class_="wikitable"):
+                    hdrs = [th.get_text(" ", strip=True).lower() for th in tbl.find_all("th")]
+                    if "piloto" in hdrs and "equipo" in hdrs and "puntos" in hdrs:
+                        target_table = tbl
+                        break
 
-                    driver_name = re.sub(r"\[.*?\]", "", cols[driver_idx]).strip()
-                    pts_str = re.sub(r"[^0-9.]", "", cols[pts_idx])
-                    if not driver_name or not pts_str:
-                        continue
+            if not target_table:
+                continue
 
-                    standings.append({
-                        "position": int(pos_str),
-                        "driver": driver_name,
-                        "team": "Formula E",
-                        "points": float(pts_str),
-                    })
+            # Identificar índices de columnas en la cabecera
+            header_cells = target_table.find("tr").find_all(["th", "td"])
+            headers = [c.get_text(" ", strip=True).lower() for c in header_cells]
 
-                if standings:
-                    break
+            pos_idx = next((i for i, h in enumerate(headers) if "pos" in h), 0)
+            driver_idx = next((i for i, h in enumerate(headers) if "piloto" in h), 1)
+            team_idx = next((i for i, h in enumerate(headers) if "equipo" in h), 2)
+            pts_idx = next((i for i, h in enumerate(headers) if "puntos" in h), -1)
 
-        print(f"[OK] Clasificación Formula E: {len(standings)} pilotos.")
-    except Exception as e:
-        print(f"[AVISO] Clasificación Formula E omitida: {e}")
-    return standings
+            for row in target_table.find_all("tr")[1:]:
+                cols = [td.get_text(" ", strip=True) for td in row.find_all(["td", "th"])]
+                if len(cols) <= max(pos_idx, driver_idx, team_idx):
+                    continue
+
+                pos_str = re.sub(r"[^0-9]", "", cols[pos_idx])
+                if not pos_str:
+                    continue
+
+                driver_name = re.sub(r"\[.*?\]", "", cols[driver_idx]).strip()
+                team_name = re.sub(r"\[.*?\]", "", cols[team_idx]).strip()
+
+                pts_raw = cols[pts_idx] if pts_idx != -1 and pts_idx < len(cols) else cols[-1]
+                pts_match = re.search(r"\d+(?:[.,]\d+)?", pts_raw)
+                if not driver_name or not pts_match:
+                    continue
+
+                points_val = float(pts_match.group(0).replace(",", "."))
+
+                standings.append({
+                    "position": int(pos_str),
+                    "driver": driver_name,
+                    "team": team_name if team_name else "Formula E",
+                    "points": points_val,
+                })
+
+            if standings:
+                standings.sort(key=lambda x: (-x["points"], x["position"]))
+                for idx, entry in enumerate(standings, start=1):
+                    entry["position"] = idx
+
+                print(f"[OK] Clasificación Formula E: {len(standings)} pilotos.")
+                return standings
+        except Exception as e:
+            print(f"[AVISO] Error parseando Formula E en {url}: {e}")
+
+    print("[AVISO] Clasificación Formula E no disponible.")
+    return []
 
 
 def fetch_motogp_standings(year: int) -> list:
