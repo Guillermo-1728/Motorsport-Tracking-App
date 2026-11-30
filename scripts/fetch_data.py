@@ -105,10 +105,17 @@ def fetch_category_from_sportstimes(category: str, slug: str, year: int) -> list
         events = []
 
         for idx, r in enumerate(races):
-            title = r.get("name") or f"{category} Ronda {idx + 1}"
-            circuit = r.get("location") or r.get("circuit") or "Circuito oficial"
-            raw_sessions = r.get("sessions", {})
+            title = (r.get("name") or f"{category} Ronda {idx + 1}").strip()
+            circuit_name = (r.get("circuit") or r.get("location") or "Circuito oficial").strip()
+            location_name = (r.get("location") or "").strip()
 
+            full_circuit = (
+                f"{circuit_name} ({location_name})"
+                if location_name and location_name.lower() not in circuit_name.lower()
+                else circuit_name
+            )
+
+            raw_sessions = r.get("sessions", {})
             sessions = []
             if isinstance(raw_sessions, dict):
                 for s_key, s_val in raw_sessions.items():
@@ -127,7 +134,7 @@ def fetch_category_from_sportstimes(category: str, slug: str, year: int) -> list
                     "id": f"{slug}_{year}_{idx}_{slugify(title)}",
                     "category": category,
                     "title": title,
-                    "circuit": circuit,
+                    "circuit": full_circuit,
                     "sessions": sessions,
                 })
 
@@ -151,8 +158,8 @@ def fetch_nascar(year: int) -> list:
         data = resp.json()
         races = data.get("series_1", []) if isinstance(data, dict) else []
         for idx, r in enumerate(races):
-            title = r.get("race_name") or f"NASCAR Ronda {idx + 1}"
-            circuit = r.get("track_name") or "Óvalo NASCAR"
+            title = (r.get("race_name") or f"NASCAR Ronda {idx + 1}").strip()
+            circuit = (r.get("track_name") or "Óvalo NASCAR").strip()
             raw_dt = r.get("date_scheduled") or r.get("race_date")
             iso_dt = to_utc_iso(raw_dt, default_tz=nascar_tz)
             if not iso_dt:
@@ -215,7 +222,7 @@ def main():
     for category, slug in SPORTSTIMES_SOURCES.items():
         all_events.extend(fetch_category_from_sportstimes(category, slug, current_year))
 
-    # 2. NASCAR (Feed oficial JSON con conversión ET -> UTC)
+    # 2. NASCAR (Feed oficial JSON con conversión ET -> UTC y solo carreras)
     all_events.extend(fetch_nascar(current_year))
 
     # 3. Resistencia, GT y Turismos (Archivo estático local)

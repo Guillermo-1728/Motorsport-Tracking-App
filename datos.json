@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T13:38:16.013317+00:00",
+  "updatedAt": "2026-11-30T13:53:36.915362+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -3501,7 +3501,7 @@
     {
       "id": "nascar_2026_33_hollywood_casino_400",
       "category": "NASCAR",
-      "title": "Hollywood Casino 400 ",
+      "title": "Hollywood Casino 400",
       "circuit": "Kansas Speedway",
       "sessions": [
         {
