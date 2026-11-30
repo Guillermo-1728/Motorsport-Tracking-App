@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-11-30T15:05:40.600815+00:00",
+  "updatedAt": "2026-11-30T15:25:57.137649+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -5169,6 +5169,1108 @@
         "driver": "Zane Maloney",
         "team": "ABT Lola",
         "points": 3.0
+      }
+    ],
+    "F2": [
+      {
+        "position": 1,
+        "driver": "Alex Dunne",
+        "team": "Formula 2",
+        "points": 219.0
+      },
+      {
+        "position": 2,
+        "driver": "Nikola Tsolov",
+        "team": "Formula 2",
+        "points": 213.0
+      },
+      {
+        "position": 3,
+        "driver": "Rafael Câmara",
+        "team": "Formula 2",
+        "points": 207.0
+      },
+      {
+        "position": 4,
+        "driver": "Gabriele Minì",
+        "team": "Formula 2",
+        "points": 175.0
+      },
+      {
+        "position": 5,
+        "driver": "Noel León",
+        "team": "Formula 2",
+        "points": 157.0
+      },
+      {
+        "position": 6,
+        "driver": "Dino Beganovic",
+        "team": "Formula 2",
+        "points": 137.0
+      },
+      {
+        "position": 7,
+        "driver": "Martinius Stenshorne",
+        "team": "Formula 2",
+        "points": 118.0
+      },
+      {
+        "position": 8,
+        "driver": "Joshua Dürksen",
+        "team": "Formula 2",
+        "points": 100.0
+      },
+      {
+        "position": 9,
+        "driver": "Laurens van Hoepen",
+        "team": "Formula 2",
+        "points": 96.0
+      },
+      {
+        "position": 10,
+        "driver": "Kush Maini",
+        "team": "Formula 2",
+        "points": 94.0
+      },
+      {
+        "position": 11,
+        "driver": "Ritomo Miyata",
+        "team": "Formula 2",
+        "points": 82.0
+      },
+      {
+        "position": 12,
+        "driver": "Tasanapol Inthraphuvasak",
+        "team": "Formula 2",
+        "points": 71.0
+      },
+      {
+        "position": 13,
+        "driver": "Oliver Goethe",
+        "team": "Formula 2",
+        "points": 55.0
+      },
+      {
+        "position": 14,
+        "driver": "Rafael Villagómez",
+        "team": "Formula 2",
+        "points": 43.0
+      },
+      {
+        "position": 15,
+        "driver": "John Bennett",
+        "team": "Formula 2",
+        "points": 38.0
+      },
+      {
+        "position": 16,
+        "driver": "Roman Bilinski",
+        "team": "Formula 2",
+        "points": 36.0
+      },
+      {
+        "position": 17,
+        "driver": "Sebastián Montoya",
+        "team": "Formula 2",
+        "points": 31.0
+      },
+      {
+        "position": 18,
+        "driver": "Emerson Fittipaldi Jr.",
+        "team": "Formula 2",
+        "points": 28.0
+      },
+      {
+        "position": 19,
+        "driver": "Colton Herta",
+        "team": "Formula 2",
+        "points": 26.0
+      },
+      {
+        "position": 20,
+        "driver": "Mari Boya",
+        "team": "Formula 2",
+        "points": 21.0
+      },
+      {
+        "position": 21,
+        "driver": "Nico Varrone",
+        "team": "Formula 2",
+        "points": 15.0
+      },
+      {
+        "position": 22,
+        "driver": "Cian Shields",
+        "team": "Formula 2",
+        "points": 10.0
+      },
+      {
+        "position": 23,
+        "driver": "Hiyu Yamakoshi",
+        "team": "Formula 2",
+        "points": 2.0
+      },
+      {
+        "position": 24,
+        "driver": "Ugo Ugochukwu",
+        "team": "Formula 2",
+        "points": 2.0
+      },
+      {
+        "position": 25,
+        "driver": "Nicola Lacorte",
+        "team": "Formula 2",
+        "points": 0.0
+      },
+      {
+        "position": 26,
+        "driver": "Nico Pino",
+        "team": "Formula 2",
+        "points": 0.0
+      },
+      {
+        "position": 27,
+        "driver": "Freddie Slater",
+        "team": "Formula 2",
+        "points": 0.0
+      }
+    ],
+    "F3": [
+      {
+        "position": 1,
+        "driver": "Ugo Ugochukwu",
+        "team": "Formula 3",
+        "points": 159.0
+      },
+      {
+        "position": 2,
+        "driver": "Freddie Slater",
+        "team": "Formula 3",
+        "points": 145.0
+      },
+      {
+        "position": 3,
+        "driver": "Tuukka Taponen",
+        "team": "Formula 3",
+        "points": 109.0
+      },
+      {
+        "position": 4,
+        "driver": "Taito Kato",
+        "team": "Formula 3",
+        "points": 105.0
+      },
+      {
+        "position": 5,
+        "driver": "Théophile Naël",
+        "team": "Formula 3",
+        "points": 88.0
+      },
+      {
+        "position": 6,
+        "driver": "Pedro Clerot",
+        "team": "Formula 3",
+        "points": 88.0
+      },
+      {
+        "position": 7,
+        "driver": "Ernesto Rivera",
+        "team": "Formula 3",
+        "points": 87.0
+      },
+      {
+        "position": 8,
+        "driver": "Brando Badoer",
+        "team": "Formula 3",
+        "points": 71.0
+      },
+      {
+        "position": 9,
+        "driver": "Hiyu Yamakoshi",
+        "team": "Formula 3",
+        "points": 71.0
+      },
+      {
+        "position": 10,
+        "driver": "Noah Strømsted",
+        "team": "Formula 3",
+        "points": 65.0
+      },
+      {
+        "position": 11,
+        "driver": "Bruno del Pino",
+        "team": "Formula 3",
+        "points": 57.0
+      },
+      {
+        "position": 12,
+        "driver": "Maciej Gładysz",
+        "team": "Formula 3",
+        "points": 54.0
+      },
+      {
+        "position": 13,
+        "driver": "Mattia Colnaghi",
+        "team": "Formula 3",
+        "points": 54.0
+      },
+      {
+        "position": 14,
+        "driver": "Jin Nakamura",
+        "team": "Formula 3",
+        "points": 53.0
+      },
+      {
+        "position": 15,
+        "driver": "Alessandro Giusti",
+        "team": "Formula 3",
+        "points": 45.0
+      },
+      {
+        "position": 16,
+        "driver": "Enzo Deligny",
+        "team": "Formula 3",
+        "points": 40.0
+      },
+      {
+        "position": 17,
+        "driver": "James Wharton",
+        "team": "Formula 3",
+        "points": 39.0
+      },
+      {
+        "position": 18,
+        "driver": "Yevan David",
+        "team": "Formula 3",
+        "points": 35.0
+      },
+      {
+        "position": 19,
+        "driver": "Nicola Lacorte",
+        "team": "Formula 3",
+        "points": 33.0
+      },
+      {
+        "position": 20,
+        "driver": "Kanato Le",
+        "team": "Formula 3",
+        "points": 30.0
+      },
+      {
+        "position": 21,
+        "driver": "Louis Sharp",
+        "team": "Formula 3",
+        "points": 21.0
+      },
+      {
+        "position": 22,
+        "driver": "Gerrard Xie",
+        "team": "Formula 3",
+        "points": 20.0
+      },
+      {
+        "position": 23,
+        "driver": "Alex Powell",
+        "team": "Formula 3",
+        "points": 14.0
+      },
+      {
+        "position": 24,
+        "driver": "Matteo De Palo",
+        "team": "Formula 3",
+        "points": 7.0
+      },
+      {
+        "position": 25,
+        "driver": "Brad Benavides",
+        "team": "Formula 3",
+        "points": 6.0
+      },
+      {
+        "position": 26,
+        "driver": "Christian Ho",
+        "team": "Formula 3",
+        "points": 2.0
+      },
+      {
+        "position": 27,
+        "driver": "Fionn McLaughlin",
+        "team": "Formula 3",
+        "points": 2.0
+      },
+      {
+        "position": 28,
+        "driver": "Fernando Barrichello",
+        "team": "Formula 3",
+        "points": 2.0
+      },
+      {
+        "position": 29,
+        "driver": "José Garfias",
+        "team": "Formula 3",
+        "points": 1.0
+      },
+      {
+        "position": 30,
+        "driver": "Nandhavud Bhirombhakdi",
+        "team": "Formula 3",
+        "points": 0.0
+      },
+      {
+        "position": 31,
+        "driver": "Ricardo Escotto",
+        "team": "Formula 3",
+        "points": 0.0
+      },
+      {
+        "position": 32,
+        "driver": "Patrick Heuzenroeder",
+        "team": "Formula 3",
+        "points": 0.0
+      },
+      {
+        "position": 33,
+        "driver": "Michael Shin",
+        "team": "Formula 3",
+        "points": 0.0
+      },
+      {
+        "position": 34,
+        "driver": "Niccolò Maccagnani",
+        "team": "Formula 3",
+        "points": 0.0
+      },
+      {
+        "position": 35,
+        "driver": "Salim Hanna",
+        "team": "Formula 3",
+        "points": 0.0
+      }
+    ],
+    "IndyCar": [
+      {
+        "position": 1,
+        "driver": "Álex Palou",
+        "team": "IndyCar",
+        "points": 631.0
+      },
+      {
+        "position": 2,
+        "driver": "Kyle Kirkwood",
+        "team": "IndyCar",
+        "points": 545.0
+      },
+      {
+        "position": 3,
+        "driver": "Christian Lundgaard",
+        "team": "IndyCar",
+        "points": 535.0
+      },
+      {
+        "position": 4,
+        "driver": "Pato O'Ward",
+        "team": "IndyCar",
+        "points": 522.0
+      },
+      {
+        "position": 5,
+        "driver": "David Malukas",
+        "team": "IndyCar",
+        "points": 514.0
+      },
+      {
+        "position": 6,
+        "driver": "Scott McLaughlin",
+        "team": "IndyCar",
+        "points": 483.0
+      },
+      {
+        "position": 7,
+        "driver": "Marcus Ericsson",
+        "team": "IndyCar",
+        "points": 429.0
+      },
+      {
+        "position": 8,
+        "driver": "Josef Newgarden",
+        "team": "IndyCar",
+        "points": 423.0
+      },
+      {
+        "position": 9,
+        "driver": "Felix Rosenqvist",
+        "team": "IndyCar",
+        "points": 412.0
+      },
+      {
+        "position": 10,
+        "driver": "Rinus VeeKay",
+        "team": "IndyCar",
+        "points": 378.0
+      },
+      {
+        "position": 11,
+        "driver": "Will Power",
+        "team": "IndyCar",
+        "points": 368.0
+      },
+      {
+        "position": 12,
+        "driver": "Scott Dixon",
+        "team": "IndyCar",
+        "points": 331.0
+      },
+      {
+        "position": 13,
+        "driver": "Kyffin Simpson",
+        "team": "IndyCar",
+        "points": 327.0
+      },
+      {
+        "position": 14,
+        "driver": "Marcus Armstrong",
+        "team": "IndyCar",
+        "points": 320.0
+      },
+      {
+        "position": 15,
+        "driver": "Alexander Rossi",
+        "team": "IndyCar",
+        "points": 307.0
+      },
+      {
+        "position": 16,
+        "driver": "Graham Rahal",
+        "team": "IndyCar",
+        "points": 302.0
+      },
+      {
+        "position": 17,
+        "driver": "Santino Ferrucci",
+        "team": "IndyCar",
+        "points": 280.0
+      },
+      {
+        "position": 18,
+        "driver": "Louis Foster",
+        "team": "IndyCar",
+        "points": 267.0
+      },
+      {
+        "position": 19,
+        "driver": "Romain Grosjean",
+        "team": "IndyCar",
+        "points": 259.0
+      },
+      {
+        "position": 20,
+        "driver": "Nolan Siegel",
+        "team": "IndyCar",
+        "points": 259.0
+      },
+      {
+        "position": 21,
+        "driver": "Christian Rasmussen",
+        "team": "IndyCar",
+        "points": 245.0
+      },
+      {
+        "position": 22,
+        "driver": "Dennis Hauger RY",
+        "team": "IndyCar",
+        "points": 228.0
+      },
+      {
+        "position": 23,
+        "driver": "Mick Schumacher R",
+        "team": "IndyCar",
+        "points": 213.0
+      },
+      {
+        "position": 24,
+        "driver": "Caio Collet R",
+        "team": "IndyCar",
+        "points": 203.0
+      },
+      {
+        "position": 25,
+        "driver": "Sting Ray Robb",
+        "team": "IndyCar",
+        "points": 182.0
+      },
+      {
+        "position": 26,
+        "driver": "Conor Daly",
+        "team": "IndyCar",
+        "points": 24.0
+      },
+      {
+        "position": 27,
+        "driver": "Takuma Sato",
+        "team": "IndyCar",
+        "points": 20.0
+      },
+      {
+        "position": 28,
+        "driver": "Jack Harvey",
+        "team": "IndyCar",
+        "points": 8.0
+      },
+      {
+        "position": 29,
+        "driver": "Jacob Abel",
+        "team": "IndyCar",
+        "points": 6.0
+      },
+      {
+        "position": 30,
+        "driver": "Hélio Castroneves",
+        "team": "IndyCar",
+        "points": 5.0
+      },
+      {
+        "position": 31,
+        "driver": "Ed Carpenter",
+        "team": "IndyCar",
+        "points": 5.0
+      },
+      {
+        "position": 32,
+        "driver": "Ryan Hunter-Reay",
+        "team": "IndyCar",
+        "points": 5.0
+      },
+      {
+        "position": 33,
+        "driver": "Katherine Legge",
+        "team": "IndyCar",
+        "points": 5.0
+      }
+    ],
+    "WEC": [
+      {
+        "position": 1,
+        "driver": "Sébastien Buemi",
+        "team": "Toyota Racing",
+        "points": 115.0
+      },
+      {
+        "position": 1,
+        "driver": "Brendon Hartley",
+        "team": "Toyota Racing",
+        "points": 115.0
+      },
+      {
+        "position": 1,
+        "driver": "Ryō Hirakawa",
+        "team": "Toyota Racing",
+        "points": 115.0
+      },
+      {
+        "position": 2,
+        "driver": "Mike Conway",
+        "team": "Toyota Racing",
+        "points": 97.0
+      },
+      {
+        "position": 2,
+        "driver": "Kamui Kobayashi",
+        "team": "Toyota Racing",
+        "points": 97.0
+      },
+      {
+        "position": 2,
+        "driver": "Nyck de Vries",
+        "team": "Toyota Racing",
+        "points": 97.0
+      },
+      {
+        "position": 3,
+        "driver": "Kevin Magnussen",
+        "team": "BMW M Team WRT",
+        "points": 85.0
+      },
+      {
+        "position": 3,
+        "driver": "Raffaele Marciello",
+        "team": "BMW M Team WRT",
+        "points": 85.0
+      },
+      {
+        "position": 4,
+        "driver": "Earl Bamber",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 81.0
+      },
+      {
+        "position": 4,
+        "driver": "Sébastien Bourdais",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 81.0
+      },
+      {
+        "position": 5,
+        "driver": "Robin Frijns",
+        "team": "BMW M Team WRT",
+        "points": 81.0
+      },
+      {
+        "position": 5,
+        "driver": "René Rast",
+        "team": "BMW M Team WRT",
+        "points": 81.0
+      },
+      {
+        "position": 6,
+        "driver": "Dries Vanthoor",
+        "team": "BMW M Team WRT",
+        "points": 79.0
+      },
+      {
+        "position": 7,
+        "driver": "Jack Aitken",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 77.0
+      },
+      {
+        "position": 8,
+        "driver": "James Calado",
+        "team": "Ferrari AF Corse",
+        "points": 74.0
+      },
+      {
+        "position": 8,
+        "driver": "Antonio Giovinazzi",
+        "team": "Ferrari AF Corse",
+        "points": 74.0
+      },
+      {
+        "position": 8,
+        "driver": "Alessandro Pier Guidi",
+        "team": "Ferrari AF Corse",
+        "points": 74.0
+      },
+      {
+        "position": 9,
+        "driver": "Antonio Fuoco",
+        "team": "Ferrari AF Corse",
+        "points": 72.0
+      },
+      {
+        "position": 9,
+        "driver": "Miguel Molina",
+        "team": "Ferrari AF Corse",
+        "points": 72.0
+      },
+      {
+        "position": 9,
+        "driver": "Nicklas Nielsen",
+        "team": "Ferrari AF Corse",
+        "points": 72.0
+      },
+      {
+        "position": 10,
+        "driver": "Sheldon van der Linde",
+        "team": "BMW M Team WRT",
+        "points": 71.0
+      },
+      {
+        "position": 11,
+        "driver": "Norman Nato",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 58.0
+      },
+      {
+        "position": 11,
+        "driver": "Will Stevens",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 58.0
+      },
+      {
+        "position": 12,
+        "driver": "Ferdinand Habsburg",
+        "team": "Alpine Endurance Team",
+        "points": 57.0
+      },
+      {
+        "position": 12,
+        "driver": "Charles Milesi",
+        "team": "Alpine Endurance Team",
+        "points": 57.0
+      },
+      {
+        "position": 13,
+        "driver": "Victor Martins",
+        "team": "Alpine Endurance Team",
+        "points": 54.0
+      },
+      {
+        "position": 13,
+        "driver": "Jules Gounon",
+        "team": "Alpine Endurance Team",
+        "points": 54.0
+      },
+      {
+        "position": 14,
+        "driver": "Phil Hanson",
+        "team": "AF Corse",
+        "points": 49.0
+      },
+      {
+        "position": 14,
+        "driver": "Robert Kubica",
+        "team": "AF Corse",
+        "points": 49.0
+      },
+      {
+        "position": 14,
+        "driver": "Yifei Ye",
+        "team": "AF Corse",
+        "points": 49.0
+      },
+      {
+        "position": 15,
+        "driver": "António Félix da Costa",
+        "team": "Alpine Endurance Team",
+        "points": 44.0
+      },
+      {
+        "position": 16,
+        "driver": "Tom Gamble",
+        "team": "Aston Martin THOR Team",
+        "points": 42.0
+      },
+      {
+        "position": 16,
+        "driver": "Harry Tincknell",
+        "team": "Aston Martin THOR Team",
+        "points": 42.0
+      },
+      {
+        "position": 17,
+        "driver": "Louis Delétraz",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 26.0
+      },
+      {
+        "position": 18,
+        "driver": "Loïc Duval",
+        "team": "Peugeot TotalEnergies",
+        "points": 24.0
+      },
+      {
+        "position": 18,
+        "driver": "Malthe Jakobsen",
+        "team": "Peugeot TotalEnergies",
+        "points": 24.0
+      },
+      {
+        "position": 18,
+        "driver": "Théo Pourchaire",
+        "team": "Peugeot TotalEnergies",
+        "points": 24.0
+      },
+      {
+        "position": 19,
+        "driver": "Frédéric Makowiecki",
+        "team": "Alpine Endurance Team",
+        "points": 14.0
+      },
+      {
+        "position": 20,
+        "driver": "Pipo Derani",
+        "team": "Genesis Magma Racing",
+        "points": 11.0
+      },
+      {
+        "position": 20,
+        "driver": "Mathys Jaubert",
+        "team": "Genesis Magma Racing",
+        "points": 11.0
+      },
+      {
+        "position": 20,
+        "driver": "André Lotterer",
+        "team": "Genesis Magma Racing",
+        "points": 11.0
+      },
+      {
+        "position": 21,
+        "driver": "Nick Cassidy",
+        "team": "Peugeot TotalEnergies",
+        "points": 10.0
+      },
+      {
+        "position": 21,
+        "driver": "Paul di Resta",
+        "team": "Peugeot TotalEnergies",
+        "points": 10.0
+      },
+      {
+        "position": 22,
+        "driver": "Alex Lynn",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 8.0
+      },
+      {
+        "position": 23,
+        "driver": "Ross Gunn",
+        "team": "Aston Martin THOR Team",
+        "points": 8.0
+      },
+      {
+        "position": 24,
+        "driver": "Stoffel Vandoorne",
+        "team": "Peugeot TotalEnergies",
+        "points": 6.0
+      },
+      {
+        "position": 25,
+        "driver": "Alex Riberas",
+        "team": "Aston Martin THOR Team",
+        "points": 6.0
+      },
+      {
+        "position": 25,
+        "driver": "Marco Sørensen",
+        "team": "Aston Martin THOR Team",
+        "points": 6.0
+      },
+      {
+        "position": 26,
+        "driver": "Alex Quinn",
+        "team": "Peugeot TotalEnergies",
+        "points": 4.0
+      },
+      {
+        "position": 27,
+        "driver": "Ricky Taylor",
+        "team": "Cadillac Hertz Team Jota",
+        "points": 2.0
+      },
+      {
+        "position": 28,
+        "driver": "Paul-Loup Chatin",
+        "team": "Genesis Magma Racing",
+        "points": 0.0
+      },
+      {
+        "position": 28,
+        "driver": "Mathieu Jaminet",
+        "team": "Genesis Magma Racing",
+        "points": 0.0
+      },
+      {
+        "position": 28,
+        "driver": "Daniel Juncadella",
+        "team": "Genesis Magma Racing",
+        "points": 0.0
+      },
+      {
+        "position": 29,
+        "driver": "Roman De Angelis",
+        "team": "Aston Martin THOR Team",
+        "points": 0.0
+      }
+    ],
+    "Supercars": [
+      {
+        "position": 1,
+        "driver": "Broc Feeney",
+        "team": "Supercars",
+        "points": 5388.0
+      },
+      {
+        "position": 2,
+        "driver": "Matt Payne",
+        "team": "Supercars",
+        "points": 5345.0
+      },
+      {
+        "position": 3,
+        "driver": "Brodie Kostecki",
+        "team": "Supercars",
+        "points": 5285.0
+      },
+      {
+        "position": 4,
+        "driver": "Chaz Mostert",
+        "team": "Supercars",
+        "points": 5128.0
+      },
+      {
+        "position": 5,
+        "driver": "Cameron Waters",
+        "team": "Supercars",
+        "points": 2624.0
+      },
+      {
+        "position": 6,
+        "driver": "Kai Allen",
+        "team": "Supercars",
+        "points": 2508.0
+      },
+      {
+        "position": 7,
+        "driver": "Will Brown",
+        "team": "Supercars",
+        "points": 2454.0
+      },
+      {
+        "position": 8,
+        "driver": "Anton De Pasquale",
+        "team": "Supercars",
+        "points": 2372.0
+      },
+      {
+        "position": 9,
+        "driver": "Ryan Wood",
+        "team": "Supercars",
+        "points": 2087.0
+      },
+      {
+        "position": 10,
+        "driver": "Andre Heimgartner",
+        "team": "Supercars",
+        "points": 1964.0
+      },
+      {
+        "position": 11,
+        "driver": "Jack Le Brocq",
+        "team": "Supercars",
+        "points": 1769.0
+      },
+      {
+        "position": 12,
+        "driver": "Jayden Ojeda",
+        "team": "Supercars",
+        "points": 1759.0
+      },
+      {
+        "position": 13,
+        "driver": "Thomas Randle",
+        "team": "Supercars",
+        "points": 1751.0
+      },
+      {
+        "position": 14,
+        "driver": "James Golding",
+        "team": "Supercars",
+        "points": 1679.0
+      },
+      {
+        "position": 15,
+        "driver": "Cooper Murray",
+        "team": "Supercars",
+        "points": 1455.0
+      },
+      {
+        "position": 16,
+        "driver": "David Reynolds",
+        "team": "Supercars",
+        "points": 1446.0
+      },
+      {
+        "position": 17,
+        "driver": "Zach Bates",
+        "team": "Supercars",
+        "points": 1400.0
+      },
+      {
+        "position": 18,
+        "driver": "Cameron Hill",
+        "team": "Supercars",
+        "points": 1349.0
+      },
+      {
+        "position": 19,
+        "driver": "Rylan Gray",
+        "team": "Supercars",
+        "points": 1168.0
+      },
+      {
+        "position": 20,
+        "driver": "Macauley Jones",
+        "team": "Supercars",
+        "points": 1021.0
+      },
+      {
+        "position": 21,
+        "driver": "Aaron Cameron",
+        "team": "Supercars",
+        "points": 1008.0
+      },
+      {
+        "position": 22,
+        "driver": "Jobe Stewart",
+        "team": "Supercars",
+        "points": 904.0
+      },
+      {
+        "position": 23,
+        "driver": "Jackson Walls",
+        "team": "Supercars",
+        "points": 877.0
+      },
+      {
+        "position": 24,
+        "driver": "Declan Fraser",
+        "team": "Supercars",
+        "points": 788.0
+      },
+      {
+        "position": 25,
+        "driver": "Jarrod Hughes",
+        "team": "Supercars",
+        "points": 466.0
+      },
+      {
+        "position": 26,
+        "driver": "Todd Hazelwood",
+        "team": "Supercars",
+        "points": 441.0
+      },
+      {
+        "position": 27,
+        "driver": "Aaron Seton",
+        "team": "Supercars",
+        "points": 438.0
+      },
+      {
+        "position": 28,
+        "driver": "Reuben Goodall",
+        "team": "Supercars",
+        "points": 328.0
+      },
+      {
+        "position": 29,
+        "driver": "Bayley Hall",
+        "team": "Supercars",
+        "points": 309.0
+      },
+      {
+        "position": 30,
+        "driver": "Craig Lowndes",
+        "team": "Supercars",
+        "points": 262.0
+      },
+      {
+        "position": 31,
+        "driver": "Mark Winterbottom",
+        "team": "Supercars",
+        "points": 224.0
+      },
+      {
+        "position": 32,
+        "driver": "Ben Gomersall",
+        "team": "Supercars",
+        "points": 220.0
+      },
+      {
+        "position": 33,
+        "driver": "James Moffat",
+        "team": "Supercars",
+        "points": 67.0
       }
     ]
   }

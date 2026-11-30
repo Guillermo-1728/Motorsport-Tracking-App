@@ -2,6 +2,7 @@ import json
 import os
 import re
 import requests
+from bs4 import BeautifulSoup
 from datetime import datetime, timezone
 from zoneinfo import ZoneInfo
 from dateutil import parser as date_parser
@@ -38,6 +39,70 @@ SESSION_LABELS = {
     "race2": "Carrera 2",
     "race3": "Carrera 3",
     "feature": "Carrera Principal",
+}
+
+WIKI_STANDINGS_CONFIG = {
+    "Formula E": {
+        "urls": [
+            "https://es.wikipedia.org/wiki/Campeonato_Mundial_{prev_year}-{short_year}_de_F%C3%B3rmula_E",
+            "https://es.wikipedia.org/wiki/Campeonato_Mundial_{year}_de_F%C3%B3rmula_E",
+        ],
+        "headings": ["estadísticas del campeonato de pilotos"],
+        "default_team": "Formula E",
+        "has_team_col": True,
+        "pts_from_end": False,
+        "keep_tied_pos": False,
+    },
+    "F2": {
+        "urls": [
+            "https://en.wikipedia.org/wiki/{year}_Formula_2_Championship",
+        ],
+        "headings": ["drivers' championship standings", "drivers' championship"],
+        "default_team": "Formula 2",
+        "has_team_col": False,
+        "pts_from_end": True,
+        "keep_tied_pos": False,
+    },
+    "F3": {
+        "urls": [
+            "https://en.wikipedia.org/wiki/{year}_Formula_3_Championship",
+        ],
+        "headings": ["drivers' championship standings", "drivers' championship"],
+        "default_team": "Formula 3",
+        "has_team_col": False,
+        "pts_from_end": True,
+        "keep_tied_pos": False,
+    },
+    "IndyCar": {
+        "urls": [
+            "https://en.wikipedia.org/wiki/{year}_IndyCar_Series",
+        ],
+        "headings": ["driver standings"],
+        "default_team": "IndyCar",
+        "has_team_col": False,
+        "pts_from_end": True,
+        "keep_tied_pos": False,
+    },
+    "WEC": {
+        "urls": [
+            "https://en.wikipedia.org/wiki/{year}_FIA_World_Endurance_Championship",
+        ],
+        "headings": ["hypercar world endurance drivers' championship", "hypercar"],
+        "default_team": "Hypercar",
+        "has_team_col": True,
+        "pts_from_end": True,
+        "keep_tied_pos": True,
+    },
+    "Supercars": {
+        "urls": [
+            "https://en.wikipedia.org/wiki/{year}_Supercars_Championship",
+        ],
+        "headings": ["driver's championship", "drivers' championship"],
+        "default_team": "Supercars",
+        "has_team_col": False,
+        "pts_from_end": True,
+        "keep_tied_pos": False,
+    },
 }
 
 
@@ -91,19 +156,18 @@ def fetch_f1_standings() -> list:
         print(f"[AVISO] Clasificación F1 omitida: {e}")
     return standings
 
-from bs4 import BeautifulSoup
 
-def fetch_formula_e_standings(year: int) -> list:
-    """Obtiene la clasificación de pilotos de Formula E desde la tabla de estadísticas de Wikipedia ES."""
-    standings = []
+def fetch_wikipedia_standings(category: str, year: int) -> list:
+    cfg = WIKI_STANDINGS_CONFIG.get(category)
+    if not cfg:
+        return []
+
     prev_year = year - 1
     short_year = str(year)[-2:]
-    urls = [
-        f"https://es.wikipedia.org/wiki/Campeonato_Mundial_{prev_year}-{short_year}_de_F%C3%B3rmula_E",
-        f"https://es.wikipedia.org/wiki/Campeonato_Mundial_{year}_de_F%C3%B3rmula_E",
-    ]
+    standings = []
 
-    for url in urls:
+    for raw_url in cfg["urls"]:
+        url = raw_url.format(year=year, prev_year=prev_year, short_year=short_year)
         try:
             resp = requests.get(url, headers={"User-Agent": "MotorsportTrackerBot/1.0"}, timeout=15)
             if resp.status_code != 200:
@@ -112,77 +176,110 @@ def fetch_formula_e_standings(year: int) -> list:
             soup = BeautifulSoup(resp.text, "html.parser")
             target_table = None
 
-            # Buscamos específicamente la sección "Estadísticas del Campeonato de Pilotos"
-            for heading in soup.find_all(["h2", "h3", "h4"]):
-                title_text = heading.get_text(" ", strip=True).lower()
-                if "estadísticas del campeonato de pilotos" in title_text:
-                    tbl = heading.find_next("table", class_="wikitable")
-                    if tbl:
-                        target_table = tbl
-                        break
+            if category == "WEC":
+                h_tag = soup.find(id=re.compile(r"Hypercar.*Drivers", re.I))
+                if h_tag:
+                    target_table = h_tag.find_next("table", class_="wikitable")
 
-            # Fallback por si cambia ligeramente el título de la sección
             if not target_table:
-                for tbl in soup.find_all("table", class_="wikitable"):
-                    hdrs = [th.get_text(" ", strip=True).lower() for th in tbl.find_all("th")]
-                    if "piloto" in hdrs and "equipo" in hdrs and "puntos" in hdrs:
-                        target_table = tbl
-                        break
+                for heading in soup.find_all(["h2", "h3", "h4"]):
+                    title_text = heading.get_text(" ", strip=True).lower()
+                    if any(h in title_text for h in cfg["headings"]):
+                        tbl = heading.find_next("table", class_="wikitable")
+                        if tbl and len(tbl.find_all("tr")) > 5:
+                            target_table = tbl
+                            break
 
             if not target_table:
                 continue
 
-            # Identificar índices de columnas en la cabecera
-            header_cells = target_table.find("tr").find_all(["th", "td"])
-            headers = [c.get_text(" ", strip=True).lower() for c in header_cells]
+            first_row_cells = target_table.find("tr").find_all(["th", "td"])
+            headers = [c.get_text(" ", strip=True).lower() for c in first_row_cells]
+            pts_idx = next((i for i, h in enumerate(headers) if "puntos" in h or h in ("pts", "points")), -1)
 
-            pos_idx = next((i for i, h in enumerate(headers) if "pos" in h), 0)
-            driver_idx = next((i for i, h in enumerate(headers) if "piloto" in h), 1)
-            team_idx = next((i for i, h in enumerate(headers) if "equipo" in h), 2)
-            pts_idx = next((i for i, h in enumerate(headers) if "puntos" in h), -1)
+            seen_drivers = set()
+            last_pos = None
+            last_pts = None
 
-            for row in target_table.find_all("tr")[1:]:
-                cols = [td.get_text(" ", strip=True) for td in row.find_all(["td", "th"])]
-                if len(cols) <= max(pos_idx, driver_idx, team_idx):
+            for row in target_table.find_all("tr"):
+                if not row.find("td"):
                     continue
 
-                pos_str = re.sub(r"[^0-9]", "", cols[pos_idx])
-                if not pos_str:
+                cells = row.find_all(["td", "th"])
+                cols = [td.get_text(" ", strip=True) for td in cells]
+                if len(cols) < 3:
                     continue
 
-                driver_name = re.sub(r"\[.*?\]", "", cols[driver_idx]).strip()
-                team_name = re.sub(r"\[.*?\]", "", cols[team_idx]).strip()
+                first_col_digits = re.sub(r"[^0-9]", "", cols[0])
 
-                pts_raw = cols[pts_idx] if pts_idx != -1 and pts_idx < len(cols) else cols[-1]
-                pts_match = re.search(r"\d+(?:[.,]\d+)?", pts_raw)
-                if not driver_name or not pts_match:
+                if first_col_digits and len(cols) >= 4:
+                    current_pos = int(first_col_digits)
+                    d_idx = 1
+                    t_idx = 2
+
+                    if cfg.get("pts_from_end"):
+                        pts_raw = cols[-1]
+                    else:
+                        pts_raw = cols[pts_idx] if 0 <= pts_idx < len(cols) else cols[-1]
+
+                    pts_match = re.search(r"\d+(?:[.,]\d+)?", pts_raw)
+                    if not pts_match:
+                        continue
+                    current_pts = float(pts_match.group(0).replace(",", "."))
+
+                    last_pos = current_pos
+                    last_pts = current_pts
+                elif cfg.get("keep_tied_pos") and last_pos is not None and last_pts is not None:
+                    current_pos = last_pos
+                    current_pts = last_pts
+                    d_idx = 0
+                    t_idx = 1
+                else:
                     continue
 
-                points_val = float(pts_match.group(0).replace(",", "."))
+                if d_idx >= len(cols):
+                    continue
 
+                driver_name = re.sub(r"\[.*?\]", "", cols[d_idx]).strip()
+                driver_name = re.sub(r"\s*\([A-Z]{2,3}\)$", "", driver_name).strip()
+
+                if (
+                    not driver_name
+                    or driver_name.lower() in ("pos", "pos.", "piloto", "driver", "pts", "points")
+                    or driver_name in seen_drivers
+                ):
+                    continue
+
+                team_name = cfg["default_team"]
+                if cfg.get("has_team_col") and t_idx < len(cols):
+                    t_clean = re.sub(r"\[.*?\]", "", cols[t_idx]).strip()
+                    if t_clean and not t_clean.isdigit() and len(t_clean) > 2:
+                        team_name = t_clean
+
+                seen_drivers.add(driver_name)
                 standings.append({
-                    "position": int(pos_str),
+                    "position": current_pos,
                     "driver": driver_name,
-                    "team": team_name if team_name else "Formula E",
-                    "points": points_val,
+                    "team": team_name,
+                    "points": current_pts,
                 })
 
             if standings:
                 standings.sort(key=lambda x: (-x["points"], x["position"]))
-                for idx, entry in enumerate(standings, start=1):
-                    entry["position"] = idx
+                if not cfg.get("keep_tied_pos"):
+                    for idx, entry in enumerate(standings, start=1):
+                        entry["position"] = idx
 
-                print(f"[OK] Clasificación Formula E: {len(standings)} pilotos.")
+                print(f"[OK] Clasificación {category}: {len(standings)} pilotos.")
                 return standings
         except Exception as e:
-            print(f"[AVISO] Error parseando Formula E en {url}: {e}")
+            print(f"[AVISO] Error parseando {category} en {url}: {e}")
 
-    print("[AVISO] Clasificación Formula E no disponible.")
+    print(f"[AVISO] Clasificación {category} no disponible.")
     return []
 
 
 def fetch_motogp_standings(year: int) -> list:
-    """Obtiene la clasificación de MotoGP desde la API pública de Pulselive."""
     standings = []
     try:
         seasons_resp = requests.get(
@@ -249,23 +346,18 @@ def fetch_motogp_standings(year: int) -> list:
 
 
 def fetch_nascar_standings(year: int) -> list:
-    """Obtiene la clasificación de NASCAR Cup Series desde el feed de puntos oficial."""
     standings = []
-    # 1. Intentar primero el feed directo de puntos de la temporada
     direct_urls = [
         f"https://cf.nascar.com/cacher/{year}/1/points-feed.json",
         f"https://cf.nascar.com/live/feeds/series_1/points-feed.json",
     ]
 
-    # 2. Además, buscamos el race_id de la última carrera disputada en race_list_basic.json
     try:
         r_list = requests.get(f"https://cf.nascar.com/cacher/{year}/race_list_basic.json", headers=HEADERS, timeout=15)
         if r_list.status_code == 200:
             races = r_list.json().get("series_1", [])
-            # Filtramos carreras ya terminadas (winner_driver_id > 0 o fecha pasada)
             finished = [r for r in races if r.get("winner_driver_id") or r.get("race_id")]
             if finished:
-                # Cogemos la última con ganador registrado, o la última de la lista
                 with_winner = [r for r in finished if r.get("winner_driver_id")]
                 last_race = with_winner[-1] if with_winner else finished[0]
                 race_id = last_race.get("race_id")
@@ -405,7 +497,6 @@ def fetch_nascar(year: int) -> list:
 
 
 def load_static_calendars() -> list:
-    """Carga los calendarios locales de resistencia, GT y turismos desde scripts/static_calendars.json."""
     script_dir = os.path.dirname(os.path.abspath(__file__))
     static_path = os.path.join(script_dir, "static_calendars.json")
 
@@ -436,28 +527,27 @@ def main():
     current_year = NOW_UTC.year
     all_events = []
 
-    # 1. Monoplazas y MotoGP (sportstimes/f1)
     for category, slug in SPORTSTIMES_SOURCES.items():
         all_events.extend(fetch_category_from_sportstimes(category, slug, current_year))
 
-    # 2. NASCAR (Feed oficial JSON con conversión ET -> UTC y solo carreras)
     all_events.extend(fetch_nascar(current_year))
-
-    # 3. Resistencia, GT y Turismos (Archivo estático local)
     all_events.extend(load_static_calendars())
 
-    # Ordenar todos los eventos cronológicamente
     all_events.sort(key=lambda ev: ev["sessions"][0]["startUtc"] if ev["sessions"] else "9999-12-31T23:59:59Z")
+
+    standings_data = {
+        "F1": fetch_f1_standings(),
+        "MotoGP": fetch_motogp_standings(current_year),
+        "NASCAR": fetch_nascar_standings(current_year),
+    }
+
+    for cat in WIKI_STANDINGS_CONFIG:
+        standings_data[cat] = fetch_wikipedia_standings(cat, current_year)
 
     output = {
         "updatedAt": NOW_UTC.isoformat(),
         "events": all_events,
-        "standings": {
-            "F1": fetch_f1_standings(),
-            "MotoGP": fetch_motogp_standings(current_year),
-            "NASCAR": fetch_nascar_standings(current_year),
-            "Formula E": fetch_formula_e_standings(current_year),
-        },
+        "standings": standings_data,
     }
 
     with open("datos.json", "w", encoding="utf-8") as f:
