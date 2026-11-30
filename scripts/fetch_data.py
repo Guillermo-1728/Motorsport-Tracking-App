@@ -91,6 +91,63 @@ def fetch_f1_standings() -> list:
         print(f"[AVISO] Clasificación F1 omitida: {e}")
     return standings
 
+from bs4 import BeautifulSoup
+
+def fetch_formula_e_standings(year: int) -> list:
+    """Obtiene la clasificación de pilotos de Formula E desde Wikipedia (tabla estándar)."""
+    standings = []
+    # La temporada de Formula E suele ser "(year-1)–(year)" (ej. 2025–26 Formula E World Championship)
+    prev_year = year - 1
+    short_year = str(year)[-2:]
+    url = f"https://en.wikipedia.org/wiki/{prev_year}%E2%80%93{short_year}_Formula_E_World_Championship"
+
+    try:
+        resp = requests.get(url, headers={"User-Agent": "MotorsportTrackerBot/1.0"}, timeout=15)
+        if resp.status_code != 200:
+            # Fallback por si la temporada usa año natural
+            url = f"https://en.wikipedia.org/wiki/{year}_Formula_E_World_Championship"
+            resp = requests.get(url, headers={"User-Agent": "MotorsportTrackerBot/1.0"}, timeout=15)
+            if resp.status_code != 200:
+                print(f"[AVISO] Clasificación Formula E HTTP {resp.status_code}")
+                return []
+
+        soup = BeautifulSoup(resp.text, "html.parser")
+        # Buscamos la tabla de clasificación de pilotos (contiene columnas Pos, Driver y Points/Pts)
+        for table in soup.find_all("table", class_="wikitable"):
+            headers = [th.get_text(strip=True).lower() for th in table.find_all("th")]
+            if "driver" in headers and ("pts" in headers or "points" in headers):
+                pts_idx = headers.index("pts") if "pts" in headers else headers.index("points")
+                driver_idx = headers.index("driver")
+
+                for row in table.find_all("tr")[1:]:
+                    cols = [td.get_text(strip=True) for td in row.find_all(["td", "th"])]
+                    if len(cols) <= max(pts_idx, driver_idx):
+                        continue
+
+                    pos_str = re.sub(r"[^0-9]", "", cols[0])
+                    if not pos_str:
+                        continue
+
+                    driver_name = re.sub(r"\[.*?\]", "", cols[driver_idx]).strip()
+                    pts_str = re.sub(r"[^0-9.]", "", cols[pts_idx])
+                    if not driver_name or not pts_str:
+                        continue
+
+                    standings.append({
+                        "position": int(pos_str),
+                        "driver": driver_name,
+                        "team": "Formula E",
+                        "points": float(pts_str),
+                    })
+
+                if standings:
+                    break
+
+        print(f"[OK] Clasificación Formula E: {len(standings)} pilotos.")
+    except Exception as e:
+        print(f"[AVISO] Clasificación Formula E omitida: {e}")
+    return standings
+
 
 def fetch_motogp_standings(year: int) -> list:
     """Obtiene la clasificación de MotoGP desde la API pública de Pulselive."""
@@ -367,6 +424,7 @@ def main():
             "F1": fetch_f1_standings(),
             "MotoGP": fetch_motogp_standings(current_year),
             "NASCAR": fetch_nascar_standings(current_year),
+            "Formula E": fetch_formula_e_standings(current_year),
         },
     }
 
