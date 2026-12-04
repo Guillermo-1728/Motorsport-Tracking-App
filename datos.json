@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04T09:24:23.039108+00:00",
+  "updatedAt": "2026-12-04T20:06:00.956752+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -5119,19 +5119,19 @@
       },
       {
         "position": 25,
+        "driver": "Freddie Slater",
+        "team": "Formula 2",
+        "points": 2.0
+      },
+      {
+        "position": 26,
         "driver": "Nicola Lacorte",
         "team": "Formula 2",
         "points": 0.0
       },
       {
-        "position": 26,
-        "driver": "Nico Pino",
-        "team": "Formula 2",
-        "points": 0.0
-      },
-      {
         "position": 27,
-        "driver": "Freddie Slater",
+        "driver": "Nico Pino",
         "team": "Formula 2",
         "points": 0.0
       }
