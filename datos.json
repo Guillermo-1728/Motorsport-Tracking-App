@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T14:55:01.888133+00:00",
+  "updatedAt": "2026-12-05T23:37:40.176467+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -4977,13 +4977,13 @@
         "position": 1,
         "driver": "Alex Dunne",
         "team": "Formula 2",
-        "points": 222.0
+        "points": 223.0
       },
       {
         "position": 2,
         "driver": "Nikola Tsolov",
         "team": "Formula 2",
-        "points": 219.0
+        "points": 220.0
       },
       {
         "position": 3,
@@ -5001,7 +5001,7 @@
         "position": 5,
         "driver": "Noel León",
         "team": "Formula 2",
-        "points": 163.0
+        "points": 160.0
       },
       {
         "position": 6,
@@ -5019,7 +5019,7 @@
         "position": 8,
         "driver": "Joshua Dürksen",
         "team": "Formula 2",
-        "points": 104.0
+        "points": 105.0
       },
       {
         "position": 9,
