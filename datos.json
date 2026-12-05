@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05T05:16:29.929234+00:00",
+  "updatedAt": "2026-12-05T14:55:01.888133+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -4977,13 +4977,13 @@
         "position": 1,
         "driver": "Alex Dunne",
         "team": "Formula 2",
-        "points": 219.0
+        "points": 222.0
       },
       {
         "position": 2,
         "driver": "Nikola Tsolov",
         "team": "Formula 2",
-        "points": 213.0
+        "points": 219.0
       },
       {
         "position": 3,
@@ -4995,19 +4995,19 @@
         "position": 4,
         "driver": "Gabriele Minì",
         "team": "Formula 2",
-        "points": 175.0
+        "points": 183.0
       },
       {
         "position": 5,
         "driver": "Noel León",
         "team": "Formula 2",
-        "points": 157.0
+        "points": 163.0
       },
       {
         "position": 6,
         "driver": "Dino Beganovic",
         "team": "Formula 2",
-        "points": 137.0
+        "points": 147.0
       },
       {
         "position": 7,
@@ -5019,7 +5019,7 @@
         "position": 8,
         "driver": "Joshua Dürksen",
         "team": "Formula 2",
-        "points": 100.0
+        "points": 104.0
       },
       {
         "position": 9,
@@ -5049,7 +5049,7 @@
         "position": 13,
         "driver": "Oliver Goethe",
         "team": "Formula 2",
-        "points": 55.0
+        "points": 56.0
       },
       {
         "position": 14,
@@ -5107,19 +5107,19 @@
       },
       {
         "position": 23,
+        "driver": "Freddie Slater",
+        "team": "Formula 2",
+        "points": 4.0
+      },
+      {
+        "position": 24,
         "driver": "Hiyu Yamakoshi",
         "team": "Formula 2",
         "points": 2.0
       },
       {
-        "position": 24,
-        "driver": "Ugo Ugochukwu",
-        "team": "Formula 2",
-        "points": 2.0
-      },
-      {
         "position": 25,
-        "driver": "Freddie Slater",
+        "driver": "Ugo Ugochukwu",
         "team": "Formula 2",
         "points": 2.0
       },
@@ -5131,6 +5131,12 @@
       },
       {
         "position": 27,
+        "driver": "Tuukka Taponen",
+        "team": "Formula 2",
+        "points": 0.0
+      },
+      {
+        "position": 28,
         "driver": "Nico Pino",
         "team": "Formula 2",
         "points": 0.0
