@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06T04:53:56.928475+00:00",
+  "updatedAt": "2026-12-06T14:54:06.869192+00:00",
   "events": [
     {
       "id": "fe_2026_0_sao_paulo_eprix",
@@ -4826,7 +4826,7 @@
         "position": 1,
         "driver": "Alex Dunne",
         "team": "Formula 2",
-        "points": 223.0
+        "points": 237.0
       },
       {
         "position": 2,
@@ -4850,13 +4850,13 @@
         "position": 5,
         "driver": "Noel León",
         "team": "Formula 2",
-        "points": 160.0
+        "points": 166.0
       },
       {
         "position": 6,
         "driver": "Dino Beganovic",
         "team": "Formula 2",
-        "points": 147.0
+        "points": 159.0
       },
       {
         "position": 7,
@@ -4874,7 +4874,7 @@
         "position": 9,
         "driver": "Laurens van Hoepen",
         "team": "Formula 2",
-        "points": 96.0
+        "points": 104.0
       },
       {
         "position": 10,
@@ -4886,13 +4886,13 @@
         "position": 11,
         "driver": "Ritomo Miyata",
         "team": "Formula 2",
-        "points": 82.0
+        "points": 85.0
       },
       {
         "position": 12,
         "driver": "Tasanapol Inthraphuvasak",
         "team": "Formula 2",
-        "points": 71.0
+        "points": 75.0
       },
       {
         "position": 13,
@@ -4902,15 +4902,15 @@
       },
       {
         "position": 14,
-        "driver": "Rafael Villagómez",
+        "driver": "John Bennett",
         "team": "Formula 2",
-        "points": 43.0
+        "points": 48.0
       },
       {
         "position": 15,
-        "driver": "John Bennett",
+        "driver": "Rafael Villagómez",
         "team": "Formula 2",
-        "points": 38.0
+        "points": 43.0
       },
       {
         "position": 16,
@@ -4922,7 +4922,7 @@
         "position": 17,
         "driver": "Sebastián Montoya",
         "team": "Formula 2",
-        "points": 31.0
+        "points": 33.0
       },
       {
         "position": 18,
@@ -4938,37 +4938,37 @@
       },
       {
         "position": 20,
-        "driver": "Mari Boya",
+        "driver": "Ugo Ugochukwu",
         "team": "Formula 2",
         "points": 21.0
       },
       {
         "position": 21,
+        "driver": "Mari Boya",
+        "team": "Formula 2",
+        "points": 21.0
+      },
+      {
+        "position": 22,
         "driver": "Nico Varrone",
         "team": "Formula 2",
         "points": 15.0
       },
       {
-        "position": 22,
+        "position": 23,
         "driver": "Cian Shields",
         "team": "Formula 2",
         "points": 10.0
       },
       {
-        "position": 23,
+        "position": 24,
         "driver": "Freddie Slater",
         "team": "Formula 2",
-        "points": 4.0
-      },
-      {
-        "position": 24,
-        "driver": "Hiyu Yamakoshi",
-        "team": "Formula 2",
-        "points": 2.0
+        "points": 6.0
       },
       {
         "position": 25,
-        "driver": "Ugo Ugochukwu",
+        "driver": "Hiyu Yamakoshi",
         "team": "Formula 2",
         "points": 2.0
       },
